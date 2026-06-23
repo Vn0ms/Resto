@@ -1,0 +1,526 @@
+@import 'tailwindcss';
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+/* ══════════════════════════════════════════════════════════════
+   RESTO ADMIN – Custom Filament Theme (Glassmorphism)
+   Palette: Red (#e31c23) brand on a warm off-white/slate shell
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+    --brand:        #e31c23;
+    --brand-dark:   #b21217;
+    --brand-light:  rgba(227, 28, 35, 0.12);
+    --brand-glow:   rgba(227, 28, 35, 0.30);
+    --sidebar-bg:   rgba(255, 255, 255, 0.4);
+    --radius-card:  16px;
+    --radius-btn:   10px;
+}
+
+html.dark {
+    --sidebar-bg:   rgba(17, 24, 39, 0.5);
+}
+
+/* ── Global font ── */
+html, body, * {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.fi-page-header-heading,
+.fi-modal-header-heading,
+.fi-wi-stats-overview-stat-value,
+.fi-sidebar-header .fi-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* ════════════════════════════════════════════════
+   GLOBAL BACKGROUND (Dashboard)
+   ════════════════════════════════════════════════ */
+body {
+    /* Gradien halus yang diterapkan secara global sebagai dasar Glassmorphism */
+    background: linear-gradient(135deg, #f8fafc 0%, #fee2e2 25%, #f1f5f9 50%, #fecaca 75%, #f8fafc 100%) !important;
+    background-size: 400% 400% !important;
+    animation: gradientShiftBg 25s ease infinite !important;
+    background-attachment: fixed !important;
+}
+
+html.dark body {
+    background: linear-gradient(135deg, #0f172a 0%, #3f090d 25%, #1e1b4b 50%, #2a0407 75%, #020617 100%) !important;
+    background-size: 400% 400% !important;
+    animation: gradientShiftBg 25s ease infinite !important;
+    background-attachment: fixed !important;
+}
+
+@keyframes gradientShiftBg {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+html:not(.dark) .fi-main,
+html.dark .fi-main { 
+    background: transparent !important; 
+}
+
+/* Page header */
+.fi-page-header-heading {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.3px !important;
+}
+
+html:not(.dark) .fi-page-header-heading {
+    color: #111827 !important;
+}
+
+/* ════════════════════════════════════════════════
+   SIDEBAR
+   ════════════════════════════════════════════════ */
+.fi-sidebar {
+    background: var(--sidebar-bg) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    transition: all 0.3s ease !important;
+}
+
+html:not(.dark) .fi-sidebar {
+    border-right: 1px solid rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.02) !important;
+}
+html.dark .fi-sidebar {
+    border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Brand name in sidebar */
+.fi-sidebar-header .fi-logo {
+    color: var(--brand) !important;
+    font-weight: 800 !important;
+    font-size: 20px !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* Nav group labels */
+html:not(.dark) .fi-sidebar-nav-group-label {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #64748b !important;
+}
+
+/* Nav items */
+.fi-sidebar-item-button {
+    border-radius: 10px !important;
+    margin: 2px 10px !important;
+    transition: all 0.2s ease !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+}
+
+html:not(.dark) .fi-sidebar-item-button:hover {
+    background: rgba(255, 255, 255, 0.5) !important;
+    transform: translateX(3px) !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02) !important;
+}
+html.dark .fi-sidebar-item-button:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    transform: translateX(3px) !important;
+}
+
+/* Active nav item */
+.fi-sidebar-item-button.fi-active,
+.fi-sidebar-item-button[aria-current] {
+    background: linear-gradient(135deg, rgba(227, 28, 35, 0.15), rgba(227, 28, 35, 0.05)) !important;
+    color: var(--brand) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 0 1px rgba(227, 28, 35, 0.3) inset !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+.fi-sidebar-item-button.fi-active svg,
+.fi-sidebar-item-button[aria-current] svg {
+    color: var(--brand) !important;
+}
+
+/* ════════════════════════════════════════════════
+   TOPBAR
+   ════════════════════════════════════════════════ */
+.fi-topbar {
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    height: 64px !important;
+    transition: all 0.3s ease !important;
+}
+
+html:not(.dark) .fi-topbar {
+    background: rgba(255, 255, 255, 0.45) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.02) !important;
+}
+
+html.dark .fi-topbar {
+    background: rgba(24, 24, 27, 0.4) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+}
+
+/* ════════════════════════════════════════════════
+   CARDS / PANELS
+   ════════════════════════════════════════════════ */
+.fi-section,
+.fi-card,
+[class*="fi-card"] {
+    border-radius: var(--radius-card) !important;
+    overflow: hidden !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html:not(.dark) .fi-section,
+html:not(.dark) .fi-card,
+html:not(.dark) [class*="fi-card"] {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    background: rgba(255, 255, 255, 0.45) !important;
+}
+
+html.dark .fi-section,
+html.dark .fi-card,
+html.dark [class*="fi-card"] {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background: rgba(24, 24, 27, 0.4) !important;
+}
+
+/* ════════════════════════════════════════════════
+   TABLES
+   ════════════════════════════════════════════════ */
+.fi-ta-table {
+    border-radius: var(--radius-card) !important;
+    overflow: hidden !important;
+    background: transparent !important;
+}
+
+.fi-ta-header-cell {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 14px 16px !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+html:not(.dark) .fi-ta-header-cell {
+    background: rgba(255, 255, 255, 0.4) !important;
+    color: #475569 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+html.dark .fi-ta-header-cell {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+}
+
+.fi-ta-row {
+    transition: background 0.2s ease !important;
+}
+
+html:not(.dark) .fi-ta-row { 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important; 
+}
+html.dark .fi-ta-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+
+.fi-ta-row:hover {
+    background: rgba(255, 255, 255, 0.7) !important;
+}
+
+html.dark .fi-ta-row:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.fi-ta-cell {
+    padding: 14px 16px !important;
+    font-size: 13.5px !important;
+}
+
+html:not(.dark) .fi-ta-cell {
+    color: #1e293b !important;
+}
+
+/* Badge improvements */
+.fi-badge {
+    border-radius: 20px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    padding: 4px 12px !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+/* ════════════════════════════════════════════════
+   BUTTONS
+   ════════════════════════════════════════════════ */
+/* Primary button */
+.fi-btn-color-primary,
+button[class*="fi-btn"][class*="primary"] {
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark)) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    border-radius: var(--radius-btn) !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    box-shadow: 0 4px 14px var(--brand-glow) !important;
+    transition: all 0.2s ease !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+.fi-btn-color-primary:hover,
+button[class*="fi-btn"][class*="primary"]:hover {
+    box-shadow: 0 6px 20px var(--brand-glow) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Action buttons in table */
+.fi-ta-row-action {
+    border-radius: 8px !important;
+    transition: transform 0.2s ease, background 0.2s ease !important;
+}
+.fi-ta-row-action:hover {
+    transform: scale(1.05) !important;
+    background: rgba(255,255,255,0.5) !important;
+}
+html.dark .fi-ta-row-action:hover {
+    background: rgba(255,255,255,0.1) !important;
+}
+
+/* ════════════════════════════════════════════════
+   FORMS
+   ════════════════════════════════════════════════ */
+.fi-input, .fi-select-input, textarea.fi-input {
+    border-radius: 10px !important;
+    font-size: 13.5px !important;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s !important;
+}
+
+html:not(.dark) .fi-input, 
+html:not(.dark) .fi-select-input,
+html:not(.dark) textarea.fi-input {
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    background: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+
+html.dark .fi-input, 
+html.dark .fi-select-input,
+html.dark textarea.fi-input {
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    background: rgba(0, 0, 0, 0.3) !important;
+}
+
+.fi-input:focus, .fi-select-input:focus, textarea.fi-input:focus {
+    border-color: var(--brand) !important;
+    box-shadow: 0 0 0 3px var(--brand-light) !important;
+    outline: none !important;
+}
+
+html:not(.dark) .fi-input:focus, 
+html:not(.dark) .fi-select-input:focus, 
+html:not(.dark) textarea.fi-input:focus {
+    background: rgba(255, 255, 255, 0.8) !important;
+}
+
+html.dark .fi-input:focus, 
+html.dark .fi-select-input:focus, 
+html.dark textarea.fi-input:focus {
+    background: rgba(0, 0, 0, 0.6) !important;
+}
+
+.fi-fo-field-wrp-label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    margin-bottom: 6px !important;
+}
+
+html:not(.dark) .fi-fo-field-wrp-label {
+    color: #334155 !important;
+}
+
+/* ════════════════════════════════════════════════
+   WIDGETS (Dashboard)
+   ════════════════════════════════════════════════ */
+.fi-wi-stats-overview-stat {
+    border-radius: var(--radius-card) !important;
+    border: none !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+html:not(.dark) .fi-wi-stats-overview-stat {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.04) !important;
+    background: rgba(255, 255, 255, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+}
+
+html.dark .fi-wi-stats-overview-stat {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3) !important;
+    background: rgba(24, 24, 27, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-4px) !important;
+}
+
+html:not(.dark) .fi-wi-stats-overview-stat:hover { 
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08) !important; 
+    background: rgba(255, 255, 255, 0.65) !important;
+}
+html.dark .fi-wi-stats-overview-stat:hover {
+    background: rgba(24, 24, 27, 0.6) !important;
+}
+
+.fi-wi-stats-overview-stat-value {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+}
+
+html:not(.dark) .fi-wi-stats-overview-stat-value {
+    color: #0f172a !important;
+}
+
+.fi-wi-stats-overview-stat-description {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+html:not(.dark) .fi-wi-stats-overview-stat-description {
+    color: #475569 !important;
+}
+
+/* ════════════════════════════════════════════════
+   MODALS
+   ════════════════════════════════════════════════ */
+.fi-modal-window {
+    border-radius: 20px !important;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.15) !important;
+    overflow: hidden !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+}
+
+html:not(.dark) .fi-modal-window {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+html.dark .fi-modal-window {
+    background: rgba(24, 24, 27, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+html:not(.dark) .fi-modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+}
+html.dark .fi-modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.fi-modal-header { padding: 20px 24px !important; }
+
+.fi-modal-header-heading {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.3px !important;
+}
+
+/* ════════════════════════════════════════════════
+   NOTIFICATIONS (toasts)
+   ════════════════════════════════════════════════ */
+.fi-no-notification {
+    border-radius: 14px !important;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+}
+
+html:not(.dark) .fi-no-notification {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+}
+html.dark .fi-no-notification {
+    background: rgba(24, 24, 27, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ════════════════════════════════════════════════
+   LOGIN PAGE
+   ════════════════════════════════════════════════ */
+.fi-page-login {
+    /* Gradien khas halaman login, lebih pekat dibanding dashboard */
+    background: linear-gradient(135deg, #1f0101 0%, #3d1414 25%, #691313 50%, #902323 75%, #471111 100%) !important;
+    background-size: 400% 400% !important;
+    animation: gradientShift 14s ease infinite !important;
+    min-height: 100vh !important;
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.fi-page-login .fi-card,
+.fi-page-login form {
+    border-radius: 24px !important;
+    padding: 2.5rem !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+}
+
+html:not(.dark) .fi-page-login .fi-card,
+html:not(.dark) .fi-page-login form {
+    box-shadow: 0 24px 64px rgba(0,0,0,0.3) !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+html.dark .fi-page-login .fi-card,
+html.dark .fi-page-login form {
+    box-shadow: 0 24px 64px rgba(0,0,0,0.4) !important;
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Specific text color for login due to dark red background */
+html:not(.dark) .fi-page-login h2, 
+html:not(.dark) .fi-page-login p,
+html:not(.dark) .fi-page-login .fi-fo-field-wrp-label {
+    color: #ffffff !important;
+}
+
+/* Transparent inputs for login to match glass effect */
+html:not(.dark) .fi-page-login .fi-input {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #fff !important;
+}
+html:not(.dark) .fi-page-login .fi-input:focus {
+    background: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ════════════════════════════════════════════════
+   SCROLLBAR
+   ════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
+
+html.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); }
+html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
