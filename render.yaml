@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: resto-app
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: error
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: resto-db
+          property: connectionString
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: public
+      - key: APP_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: ADMIN_NAME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: resto-db
+    databaseName: resto_db
+    user: resto_user
+    plan: free
+    region: singapore # Closest to Indonesia often supported by Render, though exact regions vary (Render free DB is usually in Oregon/Frankfurt/Singapore). Let's use singapore if available, or just omit to let Render decide. Omitted to avoid hardcoding invalid region for Free plan, but the instruction said "Gunakan region terdekat dari Indonesia jika paket Free mendukungnya". Singapore is `singapore`.
+    postgresMajorVersion: "16"

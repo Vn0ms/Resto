@@ -79,5 +79,47 @@ class OrderController extends Controller
         ]);
     }
 
+    /**
+     * Receive the payment proof image, run OCR, update payment_status, return result.
+     */
+    public function verifyProof(Request $request)
+    {
+        $request->validate([
+            'order_id' => 'required|exists:orders,id',
+            'proof'    => 'required|file|image|max:5120',
+        ]);
+
+        $order = Order::findOrFail($request->order_id);
+
+        // Store image
+        $path = $request->file('proof')->store('payment-proofs', 'public');
+        $order->update(['payment_proof' => $path]);
+
+        // Run OCR
+        $imagePath = Storage::disk('public')->path($path);
+        $rawText   = (new OcrService())->extractText($imagePath);
+
+        $extracted = null;
+        if ($rawText !== null) {
+            if (preg_match('/(?:Rp\.?\s*)?([\d]{1,3}(?:[.\s]\d{3})*(?:,\d{2})?|\d+)/', $rawText, $matches)) {
+                $amountStr = $matches[1];
+                $amountStr = preg_replace('/\./', '', $amountStr);
+                $amountStr = preg_replace('/,\d{2}$/', '', $amountStr);
+                $amountStr = preg_replace('/[^\d]/', '', $amountStr);
+                $extracted = (int) $amountStr;
+            }
+        }
+
+        $matched = $extracted !== null && $extracted === (int) $order->total_price;
+        $order->update(['payment_status' => $matched ? 'paid' : 'manual_review']);
+
+        return response()->json([
+            'success'   => true,
+            'matched'   => $matched,
+            'extracted' => $extracted,
+            'expected'  => (int) $order->total_price,
+            'order_id'  => $order->id,
+        ]);
+    }
 }
 
