@@ -17,6 +17,7 @@ class PaymentSettingForm
                 TextInput::make('transfer_account_name')->label('Account Name'),
                 FileUpload::make('qris_image')
                     ->image()
+                    ->disk('public')
                     ->directory('qris'),
             ]);
     }

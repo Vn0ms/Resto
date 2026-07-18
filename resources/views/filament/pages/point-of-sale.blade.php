@@ -42,7 +42,7 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 @forelse($this->getMenus() as $menu)
                     <div 
-                        wire:click="addToCart({{ $menu->id }})"
+                        wire:click="selectMenu({{ $menu->id }})"
                         class="group relative flex flex-col justify-between overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-gray-950/5 transition duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-gray-900 dark:ring-white/10 border-2 border-transparent hover:border-primary-500 cursor-pointer"
                     >
                         <!-- Image Container with Price Badge -->
@@ -114,7 +114,7 @@
                                 <div class="flex items-center gap-1 bg-gray-50 dark:bg-gray-800 px-1.5 py-1 rounded-lg ring-1 ring-gray-950/5 dark:ring-white/5">
                                     <button 
                                         type="button" 
-                                        wire:click="decrementQty({{ $id }})" 
+                                        wire:click="decrementQty('{{ $id }}')" 
                                         class="p-1 rounded bg-white dark:bg-gray-700 text-gray-500 hover:text-primary-600 dark:hover:text-primary-400 shadow-sm"
                                     >
                                         <x-filament::icon icon="heroicon-o-minus" class="h-3.5 w-3.5" />
@@ -124,7 +124,7 @@
                                     </span>
                                     <button 
                                         type="button" 
-                                        wire:click="incrementQty({{ $id }})" 
+                                        wire:click="incrementQty('{{ $id }}')" 
                                         class="p-1 rounded bg-white dark:bg-gray-700 text-gray-500 hover:text-primary-600 dark:hover:text-primary-400 shadow-sm"
                                     >
                                         <x-filament::icon icon="heroicon-o-plus" class="h-3.5 w-3.5" />
@@ -138,7 +138,7 @@
                                             type="text"
                                             placeholder="Catatan..."
                                             value="{{ $item['notes'] }}"
-                                            wire:change="updateCartNotes({{ $id }}, $event.target.value)"
+                                            wire:change="updateCartNotes('{{ $id }}', $event.target.value)"
                                             class="text-xs py-1"
                                         />
                                     </x-filament::input.wrapper>
@@ -147,7 +147,7 @@
                                 <!-- Delete button -->
                                 <button 
                                     type="button" 
-                                    wire:click="deleteFromCart({{ $id }})" 
+                                    wire:click="deleteFromCart('{{ $id }}')" 
                                     class="p-1 text-danger-500 hover:text-danger-700 transition duration-150"
                                 >
                                     <x-filament::icon icon="heroicon-o-trash" class="h-4 w-4" />
@@ -389,5 +389,75 @@
                 }, 250);
             }
         </script>
+    @endif
+
+    <!-- Modal Varian Menu (Sajian, Ons, Minuman) -->
+    @if($showVariantModal && $selectedMenuConfig)
+        <div class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center bg-gray-950/80 p-4">
+            <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-md w-full p-6 shadow-2xl ring-1 ring-gray-900/10 dark:ring-white/10 space-y-6">
+                <div class="space-y-1">
+                    <h3 class="font-black text-xl text-gray-800 dark:text-gray-200">{{ $selectedMenuConfig['name'] }}</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Pilih varian untuk menu ini.</p>
+                </div>
+
+                <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+                    <!-- Pilihan Sajian -->
+                    @if(!empty($selectedMenuConfig['sajian']))
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-gray-700 dark:text-gray-300">Pilih Sajian</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                @foreach($selectedMenuConfig['sajian'] as $sajian)
+                                    @php $sajianNama = is_array($sajian) ? ($sajian['nama'] ?? '') : $sajian; @endphp
+                                    <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer transition-colors {{ $selectedSajian === $sajianNama ? 'border-primary-500 bg-primary-50 dark:bg-primary-500/10' : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
+                                        <input type="radio" wire:model.live="selectedSajian" value="{{ $sajianNama }}" class="text-primary-600 focus:ring-primary-500">
+                                        <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{ $sajianNama }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    <!-- Pilihan Minuman -->
+                    @if(!empty($selectedMenuConfig['minuman_type']))
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-gray-700 dark:text-gray-300">Tipe Minuman</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                @foreach($selectedMenuConfig['minuman_type'] as $minuman)
+                                    <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer transition-colors {{ $selectedMinuman === $minuman ? 'border-primary-500 bg-primary-50 dark:bg-primary-500/10' : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
+                                        <input type="radio" wire:model.live="selectedMinuman" value="{{ $minuman }}" class="text-primary-600 focus:ring-primary-500">
+                                        <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{ $minuman }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    <!-- Pilihan Ukuran Ons -->
+                    @if($selectedMenuConfig['tambah_ons'] && !empty($onsOptions))
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-gray-700 dark:text-gray-300">Ukuran (Ons)</label>
+                            <p class="text-xs text-gray-500">Harga dasar: Rp {{ number_format($hargaPerOns, 0, ',', '.') }} / ons</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                @foreach($onsOptions as $val)
+                                    <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer transition-colors {{ $selectedOns === $val ? 'border-primary-500 bg-primary-50 dark:bg-primary-500/10' : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' }}">
+                                        <input type="radio" wire:model.live="selectedOns" value="{{ $val }}" class="text-primary-600 focus:ring-primary-500">
+                                        <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{ $val }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+                </div>
+
+                <div class="flex gap-3 justify-end pt-4 border-t border-gray-100 dark:border-gray-800">
+                    <x-filament::button color="gray" wire:click="closeVariantModal" class="font-bold w-full sm:w-auto">
+                        Batal
+                    </x-filament::button>
+                    <x-filament::button color="primary" wire:click="confirmAddToCart" icon="heroicon-o-shopping-cart" class="font-bold w-full sm:w-auto">
+                        Tambahkan
+                    </x-filament::button>
+                </div>
+            </div>
+        </div>
     @endif
 </x-filament-panels::page>

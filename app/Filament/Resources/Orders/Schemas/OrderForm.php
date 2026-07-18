@@ -57,6 +57,9 @@ class OrderForm
                         TextInput::make('price')->numeric()->required(),
                         TextInput::make('qty')->numeric()->required(),
                         TextInput::make('sajian'),
+                        TextInput::make('ons')
+                            ->label('Ons')
+                            ->nullable(),
                     ])
                     ->columnSpanFull()
                     ->disableItemCreation()

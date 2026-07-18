@@ -981,6 +981,160 @@
             color: var(--text);
         }
 
+        /* ── MINUMAN TYPE (Ice / Hot) ── */
+        .minuman-type-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .minuman-type-option.selected {
+            border-color: var(--primary);
+            background: rgba(227,28,35,0.06);
+        }
+        .minuman-type-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.18s;
+        }
+        .minuman-type-option.selected .minuman-type-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+        .minuman-type-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff;
+            display: none;
+        }
+        .minuman-type-option.selected .minuman-type-radio::after {
+            display: block;
+        }
+        .minuman-type-emoji {
+            font-size: 22px;
+            line-height: 1;
+        }
+        .minuman-type-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* ── ONS CHECKBOX + RANGE DROPDOWN ── */
+        .ons-item-wrap {
+            border: 1.5px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            transition: border-color 0.18s, background 0.18s;
+        }
+        .ons-item-wrap.checked {
+            border-color: var(--primary);
+            background: rgba(227,28,35,0.04);
+        }
+        .ons-cb-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ons-cb-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            border: 2px solid #ccc;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.18s ease;
+            background: #fff;
+            position: relative;
+        }
+        .ons-item-wrap.checked .ons-cb-box {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+        .ons-cb-box::after {
+            content: '';
+            width: 5px;
+            height: 9px;
+            border: 2px solid #fff;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg) translateY(-1px);
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+        .ons-item-wrap.checked .ons-cb-box::after {
+            opacity: 1;
+        }
+        .ons-cb-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            flex: 1;
+        }
+        .ons-range-wrap {
+            display: none;
+            padding: 0 14px 12px 46px;
+        }
+        .ons-item-wrap.checked .ons-range-wrap {
+            display: block;
+        }
+        .ons-select-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .ons-select {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            background: #fff;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 9px 36px 9px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.18s, box-shadow 0.18s;
+            font-family: inherit;
+        }
+        .ons-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(227,28,35,0.12);
+        }
+        .ons-select-arrow {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #999;
+            pointer-events: none;
+            line-height: 1;
+        }
+
         .sajian-footer {
             padding: 12px 16px 16px;
             border-top: 1px solid rgba(0,0,0,0.06);
@@ -1480,6 +1634,50 @@
             line-height: 1.6;
         }
 
+        /* ── WAITING OVERLAY ── */
+        .waiting-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .waiting-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .waiting-text {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 20px;
+        }
+
         /* ── PRINT MEDIA QUERY ── */
         @media print {
             body * {
@@ -1594,6 +1792,9 @@
                                     <button class="add-circle"
                                             id="btn-{{ $menu->id }}"
                                             data-sajian="{{ json_encode($menu->sajian ?? []) }}"
+                                            data-tambah-ons="{{ $menu->tambah_ons }}"
+                                            data-ons-ukuran="{{ json_encode($menu->ons_ukuran ?? []) }}"
+                                            data-minuman-type="{{ json_encode($menu->minuman_type ?? []) }}"
                                             onclick="pilihSajian({{ $menu->id }}, '{{ addslashes($menu->name) }}', {{ $menu->price }}, this)">
                                         +
                                     </button>
@@ -1727,6 +1928,10 @@
                 </div>
 
                 <div class="payment-methods">
+                    <div class="payment-method-btn" id="method-tunai" onclick="pilihMetode('tunai')">
+                        <span class="payment-method-icon">💵</span>
+                        <span>Tunai</span>
+                    </div>
                     <div class="payment-method-btn" id="method-qris" onclick="pilihMetode('qris')">
                         <span class="payment-method-icon">📱</span>
                         <span>QRIS</span>
@@ -1751,17 +1956,9 @@
                         <h3>QRIS Belum Diatur</h3>
                     @endif
                 </div>
-
-                {{-- ── PROOF UPLOAD ── --}}
-                <div class="proof-upload-box" id="proof-upload-box">
-                    <div class="proof-upload-label">📎 Upload Bukti Pembayaran</div>
-                    <input type="file" id="proof-input" accept="image/*" capture="environment" style="display:none;" onchange="handleProofSelected(event)">
-                    <div class="proof-upload-area" onclick="document.getElementById('proof-input').click()">
-                        <span class="proof-upload-icon">📷</span>
-                        <span class="proof-upload-text" id="proof-upload-text">Tap untuk pilih / foto screenshot</span>
-                    </div>
-                    <img id="proof-preview" class="proof-preview" alt="Preview Bukti">
-                    <div class="proof-status" id="proof-status"></div>
+                
+                <div class="payment-details-box" id="details-tunai">
+                    <p>Silakan menuju kasir untuk melakukan pembayaran secara langsung.</p>
                 </div>
 
                 <p class="payment-warning" id="payment-warning" style="display:none;">
@@ -1773,6 +1970,12 @@
                 <button class="btn-confirm" id="btn-submit-order" onclick="submitOrder()">✓ Konfirmasi Bayar</button>
             </div>
         </div>
+    </div>
+
+    {{-- ── WAITING OVERLAY (MENUNGGU KONFIRMASI) ── --}}
+    <div class="waiting-overlay" id="waiting-overlay">
+        <div class="spinner"></div>
+        <div class="waiting-text" id="waiting-text">Pesanan Diterima.<br>Menunggu Kasir Memverifikasi Pembayaran Anda...</div>
     </div>
 
     {{-- ── RECEIPT OVERLAY (SUCCESS) ── --}}
@@ -1799,11 +2002,97 @@
     <script>
         let cart = {};
         // State sementara untuk popup sajian
-        let _sajianCtx = { id: null, name: '', price: 0, btn: null, pilihanIdx: null };
+        let _sajianCtx = { id: null, name: '', price: 0, btn: null, pilihanIdx: null, hasOns: false, selectedOns: null, computedPrice: null, hargaPerOns: 0 };
 
         /* ── PILIH SAJIAN ── */
         function pilihSajian(id, name, price, btn) {
             let rawSajian = btn.getAttribute('data-sajian');
+
+            // ── Cek apakah ini menu minuman ──
+            let rawMinumanType = btn.getAttribute('data-minuman-type');
+            let minumanTypesArr = [];
+            if (rawMinumanType) {
+                try {
+                    const parsed = JSON.parse(rawMinumanType);
+                    if (Array.isArray(parsed)) {
+                        minumanTypesArr = parsed;
+                    } else if (typeof parsed === 'string') {
+                        minumanTypesArr = [parsed];
+                    }
+                } catch(e) {
+                    minumanTypesArr = [rawMinumanType];
+                }
+            }
+
+            if (minumanTypesArr.length > 0) {
+                // Minuman: tampilkan pilihan Ice / Hot
+                _sajianCtx = { id, name, price, btn, pilihanIdx: null, hasOns: false, selectedOns: null, computedPrice: null, hargaPerOns: price };
+                document.getElementById('sajian-menu-name').innerText = name;
+                document.getElementById('sajian-menu-price').innerText = 'Rp ' + price.toLocaleString('id-ID');
+
+                const list = document.getElementById('sajian-list');
+                let html = `<div style="font-weight:600;margin-bottom:12px;font-size:14px;color:#666;">Pilih Type:</div>`;
+
+                const types = [];
+                if (minumanTypesArr.includes('ice') || minumanTypesArr.includes('both')) {
+                    types.push({ key: 'Ice (Es)', emoji: '🧊', label: 'Ice (Es)' });
+                }
+                if (minumanTypesArr.includes('hot') || minumanTypesArr.includes('both')) {
+                    types.push({ key: 'Hot (Panas)', emoji: '☕', label: 'Hot (Panas)' });
+                }
+
+                types.forEach(t => {
+                    html += `<div class="minuman-type-option" id="mtype-${t.key.replace(/\s/g,'_')}" onclick="pilihOpsiMinuman('${t.key}')">
+                        <div class="minuman-type-radio"></div>
+                        <span class="minuman-type-emoji">${t.emoji}</span>
+                        <span class="minuman-type-text">${t.label}</span>
+                    </div>`;
+                });
+
+                list.innerHTML = html;
+                document.getElementById('sajian-add-btn').disabled = true;
+                document.getElementById('sajian-overlay').classList.add('open');
+                document.body.style.overflow = 'hidden';
+                return;
+            }
+
+            // ── Baca data ons_ukuran (JSON terstruktur dari admin) ──
+            let rawOnsUkuran = btn.getAttribute('data-ons-ukuran') || '{}';
+            let onsUkuran = {};
+            try { onsUkuran = JSON.parse(rawOnsUkuran) || {}; } catch(e) { onsUkuran = {}; }
+
+            // ── Fallback ke data lama (tambah_ons string) jika ons_ukuran kosong ──
+            let rawOns = btn.getAttribute('data-tambah-ons') || '';
+            let rawOnsLower = rawOns.toLowerCase();
+
+            // Bangun daftar opsi ons dari data terstruktur
+            const onsOptions = [];
+            const ukuranOrder = ['kecil', 'sedang', 'besar'];
+            const ukuranLabel = { kecil: 'Kecil', sedang: 'Sedang', besar: 'Besar' };
+
+            let hasStructuredOns = false;
+            ukuranOrder.forEach(uk => {
+                const data = onsUkuran[uk];
+                if (data && data.enabled) {
+                    hasStructuredOns = true;
+                    const dari = data.dari !== null && data.dari !== undefined && data.dari !== '' ? data.dari : null;
+                    const ke   = data.ke   !== null && data.ke   !== undefined && data.ke   !== '' ? data.ke   : null;
+                    const dariLabel = dari !== null ? dari : '?';
+                    const keLabel   = ke   !== null ? ke   : '?';
+                    const label = `${ukuranLabel[uk]} (${dariLabel} - ${keLabel} ons)`;
+                    onsOptions.push({ key: label, label: label, idKey: ukuranLabel[uk], dari: dari, ke: ke });
+                }
+            });
+
+            // Jika tidak ada data terstruktur, fallback ke string lama
+            if (!hasStructuredOns) {
+                if (rawOnsLower.includes('kecil'))  onsOptions.push({ key: 'Kecil (5 - 7 ons)',   label: 'Kecil (5 - 7 ons)',   idKey: 'Kecil',  dari: 5, ke: 7  });
+                if (rawOnsLower.includes('sedang')) onsOptions.push({ key: 'Sedang (8 - 10 ons)', label: 'Sedang (8 - 10 ons)', idKey: 'Sedang', dari: 8, ke: 10 });
+                if (rawOnsLower.includes('besar'))  onsOptions.push({ key: 'Besar (10 - 12 ons)', label: 'Besar (10 - 12 ons)', idKey: 'Besar',  dari: 10, ke: 12 });
+            }
+
+            let hasOns = onsOptions.length > 0;
+
             let sajianList = [];
             if (rawSajian) {
                 try {
@@ -1811,13 +2100,14 @@
                 } catch(e) { console.error('Error parse sajian:', e); }
             }
 
-            // Jika tidak ada pilihan sajian, langsung tambah ke cart
-            if (!sajianList || sajianList.length === 0) {
-                addToCart(id, name, price, null, btn);
+            // Jika tidak ada pilihan sajian dan tidak ada tambah ons, langsung tambah ke cart
+            if ((!sajianList || sajianList.length === 0) && !hasOns) {
+                addToCart(id, name, price, null, null, btn);
                 return;
             }
-            // Simpan konteks
-            _sajianCtx = { id, name, price, btn, pilihanIdx: null };
+            // Simpan konteks (termasuk harga_per_ons dari ons_ukuran)
+            const hargaPerOns = onsUkuran.harga_per_ons ? parseInt(onsUkuran.harga_per_ons) : price;
+            _sajianCtx = { id, name, price, btn, pilihanIdx: null, hasOns: hasOns, selectedOns: null, computedPrice: null, hargaPerOns: hargaPerOns };
 
             // Isi header
             document.getElementById('sajian-menu-name').innerText = name;
@@ -1826,28 +2116,122 @@
             // Isi opsi
             const list = document.getElementById('sajian-list');
             let html = '';
-            sajianList.forEach((s, idx) => {
-                const label = s.nama || s;
-                html += `<div class="sajian-option" id="sopt-${idx}" onclick="pilihOpsiSajian(${idx})">
-                    <div class="sajian-radio"></div>
-                    <span class="sajian-option-name">${label}</span>
-                </div>`;
-            });
+            if (sajianList && sajianList.length > 0) {
+                html += `<div style="font-weight:600;margin-bottom:8px;font-size:14px;color:#666;">Pilihan Sajian:</div>`;
+                sajianList.forEach((s, idx) => {
+                    const label = s.nama || s;
+                    html += `<div class="sajian-option sajian-item" id="sopt-${idx}" onclick="pilihOpsiSajian(${idx})">
+                        <div class="sajian-radio"></div>
+                        <span class="sajian-option-name">${label}</span>
+                    </div>`;
+                });
+            }
+            if (hasOns) {
+                html += `<div style="margin-top:16px;"><div style="font-weight:600;margin-bottom:8px;font-size:14px;color:#666;">Tambah Ons (Opsional):</div>`;
+                onsOptions.forEach((o) => {
+                    // Generate opsi angka dari range (dari..ke)
+                    let rangeOptions = '<option value="">-- Pilih --</option>';
+                    const dari = parseInt(o.dari);
+                    const ke   = parseInt(o.ke);
+                    if (!isNaN(dari) && !isNaN(ke) && dari <= ke) {
+                        for (let i = dari; i <= ke; i++) {
+                            rangeOptions += `<option value="${o.idKey} - ${i} ons">${i} ons</option>`;
+                        }
+                    } else {
+                        // fallback jika range tidak tersedia
+                        rangeOptions += `<option value="${o.key}">${o.label}</option>`;
+                    }
+                    html += `
+                    <div class="ons-item-wrap" id="ons-wrap-${o.idKey}">
+                        <div class="ons-cb-row" onclick="toggleOnsCheckbox('${o.idKey}', '${o.key}')">
+                            <div class="ons-cb-box"></div>
+                            <span class="ons-cb-label">${o.label}</span>
+                        </div>
+                        <div class="ons-range-wrap">
+                            <div class="ons-select-wrap">
+                                <select class="ons-select" id="ons-sel-${o.idKey}" onchange="selectOnsValue('${o.idKey}', this.value)">
+                                    ${rangeOptions}
+                                </select>
+                                <div class="ons-select-arrow">&#8964;</div>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                html += `</div>`;
+            }
             list.innerHTML = html;
 
             // Reset tombol
-            document.getElementById('sajian-add-btn').disabled = true;
+            document.getElementById('sajian-add-btn').disabled = (sajianList && sajianList.length > 0);
 
             // Buka overlay
             document.getElementById('sajian-overlay').classList.add('open');
             document.body.style.overflow = 'hidden';
         }
 
+        function pilihOpsiMinuman(key) {
+            // Simpan pilihan type (Ice / Hot) ke selectedOns field
+            _sajianCtx.selectedOns = key;
+            // Update tampilan radio
+            document.querySelectorAll('.minuman-type-option').forEach(el => el.classList.remove('selected'));
+            const id = 'mtype-' + key.replace(/\s/g, '_');
+            const el = document.getElementById(id);
+            if (el) el.classList.add('selected');
+            // Enable tombol tambah
+            document.getElementById('sajian-add-btn').disabled = false;
+        }
+
         function pilihOpsiSajian(idx) {
             _sajianCtx.pilihanIdx = idx;
-            document.querySelectorAll('.sajian-option').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.sajian-item').forEach(el => el.classList.remove('selected'));
             document.getElementById('sopt-' + idx).classList.add('selected');
             document.getElementById('sajian-add-btn').disabled = false;
+        }
+
+        function toggleOnsCheckbox(idKey, baseKey) {
+            const wrap = document.getElementById('ons-wrap-' + idKey);
+            const isChecked = wrap.classList.contains('checked');
+            // Uncheck semua dulu
+            document.querySelectorAll('.ons-item-wrap').forEach(el => el.classList.remove('checked'));
+            document.querySelectorAll('.ons-select').forEach(sel => sel.value = '');
+            _sajianCtx.selectedOns = null;
+            _sajianCtx.computedPrice = null;
+            // Reset harga ke harga dasar
+            document.getElementById('sajian-menu-price').innerText = 'Rp ' + _sajianCtx.price.toLocaleString('id-ID');
+            if (!isChecked) {
+                wrap.classList.add('checked');
+                // Jika hanya ada satu opsi angka (fallback), langsung set
+                const sel = document.getElementById('ons-sel-' + idKey);
+                if (sel && sel.options.length === 2) {
+                    sel.value = sel.options[1].value;
+                    _sajianCtx.selectedOns = sel.options[1].value;
+                    // Hitung harga otomatis
+                    const onsCount = 1; // hanya satu opsi
+                    _sajianCtx.computedPrice = onsCount * _sajianCtx.hargaPerOns;
+                    document.getElementById('sajian-menu-price').innerText = 'Rp ' + _sajianCtx.computedPrice.toLocaleString('id-ID');
+                }
+            }
+        }
+
+        function selectOnsValue(idKey, value) {
+            if (!value) {
+                _sajianCtx.selectedOns = null;
+                _sajianCtx.computedPrice = null;
+                document.getElementById('sajian-menu-price').innerText = 'Rp ' + _sajianCtx.price.toLocaleString('id-ID');
+                return;
+            }
+            _sajianCtx.selectedOns = value;
+            // Ekstrak jumlah ons dari value: format "Kecil - 2 ons"
+            const match = value.match(/(\d+)\s*ons/);
+            if (match) {
+                const onsCount = parseInt(match[1]);
+                _sajianCtx.computedPrice = onsCount * _sajianCtx.hargaPerOns;
+                document.getElementById('sajian-menu-price').innerText = 'Rp ' + _sajianCtx.computedPrice.toLocaleString('id-ID');
+            }
+        }
+
+        function pilihOpsiOns(value) {
+            _sajianCtx.selectedOns = value || null;
         }
 
         function tutupSajian() {
@@ -1860,14 +2244,22 @@
         }
 
         function konfirmasiSajian() {
-            const { id, name, price, btn } = _sajianCtx;
+            const { id, name, price, computedPrice, btn, selectedOns } = _sajianCtx;
             const idx = _sajianCtx.pilihanIdx;
-            if (idx === null) return;
-            // Ambil nama sajian yang dipilih
-            const el = document.getElementById('sopt-' + idx);
-            const sajianNama = el ? el.querySelector('.sajian-option-name').innerText : '';
+            
+            let sajianNama = null;
+            const hasSajianList = document.querySelectorAll('.sajian-item').length > 0;
+            if (hasSajianList) {
+                if (idx === null) return;
+                const el = document.getElementById('sopt-' + idx);
+                sajianNama = el ? el.querySelector('.sajian-option-name').innerText : '';
+            }
+
+            // Gunakan computedPrice jika ada ons, jika tidak gunakan harga dasar
+            const finalPrice = (selectedOns && computedPrice) ? computedPrice : price;
+
             tutupSajian();
-            addToCart(id, name, price, sajianNama, btn);
+            addToCart(id, name, finalPrice, sajianNama, selectedOns, btn);
         }
 
         function selectTab(id, el) {
@@ -1887,17 +2279,26 @@
             tabs.scrollTo({ left: tabLeft - (containerWidth / 2) + (tabWidth / 2), behavior: 'smooth' });
         }
 
-        function addToCart(id, name, price, sajian, btn) {
-            // Key cart: id_sajian (pisahkan item jika sajian beda)
-            const key = sajian ? `${id}_${sajian}` : id;
+        function addToCart(id, name, price, sajian, ons, btn) {
+            // Key cart: id_sajian_ons (pisahkan item jika sajian atau ons beda)
+            const key = (sajian || ons) ? `${id}_${sajian || ''}_${ons || ''}` : id;
             if (cart[key]) {
                 cart[key].qty += 1;
             } else {
-                cart[key] = { id, name, price, qty: 1, sajian: sajian || null };
+                cart[key] = { id, name, price, qty: 1, sajian: sajian || null, ons: ons || null };
             }
             if (btn) {
-                btn.classList.add('in-cart');
-                btn.innerText = cart[key].qty;
+                let totalMenuQty = 0;
+                Object.values(cart).forEach(item => {
+                    if (item.id === id) {
+                        totalMenuQty += item.qty;
+                    }
+                });
+                const menuBtn = document.getElementById(`btn-${id}`);
+                if (menuBtn) {
+                    menuBtn.classList.add('in-cart');
+                    menuBtn.innerText = totalMenuQty;
+                }
             }
             updateUI();
         }
@@ -1957,12 +2358,16 @@
                 const sajianTag = item.sajian
                     ? `<span style="display:inline-block;margin-top:2px;font-size:10px;background:rgba(227,28,35,0.18);color:#7a5c00;font-weight:700;border-radius:8px;padding:2px 8px;">${item.sajian}</span>`
                     : '';
+                const onsTag = item.ons
+                    ? `<span style="display:inline-block;margin-top:2px;margin-left:4px;font-size:10px;background:rgba(40,167,69,0.18);color:#155724;font-weight:700;border-radius:8px;padding:2px 8px;">${item.ons}</span>`
+                    : '';
                 html += `
                 <div class="detail-item" id="detail-item-${id}">
                     <div class="detail-item-emoji">🍽</div>
                     <div class="detail-item-info">
                         <div class="detail-item-name">${item.name}</div>
                         ${sajianTag}
+                        ${onsTag}
                         <div class="detail-item-meta" style="margin-top:3px;">Rp ${item.price.toLocaleString('id-ID')} / porsi</div>
                     </div>
                     <div class="detail-item-qty-ctrl">
@@ -1986,23 +2391,45 @@
 
             if (cart[key].qty <= 0) {
                 delete cart[key];
-                // update tombol di menu utama
+                
+                // Hitung total qty tersisa untuk baseId ini (dari semua variasi)
+                let totalMenuQty = 0;
+                Object.values(cart).forEach(item => {
+                    if (item.id === baseId) {
+                        totalMenuQty += item.qty;
+                    }
+                });
+
                 const numericId = typeof baseId === 'string' && baseId.startsWith('p') ? baseId.slice(1) : baseId;
                 const btn = document.getElementById('btn-' + baseId) || document.getElementById('pbtn-' + numericId);
-                if (btn) { btn.classList.remove('in-cart'); btn.innerText = '+'; }
-                // hapus baris dari detail
+                if (btn) {
+                    if (totalMenuQty > 0) {
+                        btn.innerText = totalMenuQty;
+                    } else {
+                        btn.classList.remove('in-cart');
+                        btn.innerText = '+';
+                    }
+                }
+                
                 const el = document.getElementById('detail-item-' + key);
                 if (el) el.remove();
             } else {
-                // update tampilan qty & harga di detail
                 const qtyEl = document.getElementById('dqty-' + key);
                 const priceEl = document.getElementById('dprice-' + key);
                 if (qtyEl) qtyEl.innerText = cart[key].qty;
                 if (priceEl) priceEl.innerText = 'Rp ' + (cart[key].price * cart[key].qty).toLocaleString('id-ID');
-                // update tombol di menu utama
+                
+                // Hitung total qty untuk baseId ini (dari semua variasi)
+                let totalMenuQty = 0;
+                Object.values(cart).forEach(item => {
+                    if (item.id === baseId) {
+                        totalMenuQty += item.qty;
+                    }
+                });
+
                 const numericId = typeof baseId === 'string' && baseId.startsWith('p') ? baseId.slice(1) : baseId;
                 const btn = document.getElementById('btn-' + baseId) || document.getElementById('pbtn-' + numericId);
-                if (btn) btn.innerText = cart[key].qty;
+                if (btn) btn.innerText = totalMenuQty;
             }
 
             // recalc total
@@ -2017,7 +2444,6 @@
         }
 
         let selectedPaymentMethod = null;
-        let proofFile = null;          // File object selected by the user
         let placedOrderId = null;      // order ID returned after store()
 
         function bukaPayment() {
@@ -2025,16 +2451,7 @@
             const total = items.reduce((s, i) => s + i.price * i.qty, 0);
             document.getElementById('payment-total-amount').innerText = 'Rp ' + total.toLocaleString('id-ID');
 
-            // Reset proof state
-            proofFile = null;
-            document.getElementById('proof-input').value = '';
-            document.getElementById('proof-preview').style.display = 'none';
-            document.getElementById('proof-preview').src = '';
-            document.getElementById('proof-status').className = 'proof-status';
-            document.getElementById('proof-status').innerText = '';
-            document.getElementById('proof-upload-text').innerText = 'Tap untuk pilih / foto screenshot';
-
-            pilihMetode('qris'); // default — tunai dihapus
+            pilihMetode('tunai'); // default tunai
 
             document.getElementById('payment-overlay').classList.add('open');
             document.body.style.overflow = 'hidden';
@@ -2053,34 +2470,19 @@
 
             document.getElementById('details-transfer').classList.remove('active');
             document.getElementById('details-qris').classList.remove('active');
+            document.getElementById('details-tunai').classList.remove('active');
             document.getElementById('payment-warning').style.display = 'none';
-
-            // Both QRIS and Transfer need proof upload
-            document.getElementById('proof-upload-box').classList.add('active');
 
             if (method === 'transfer') {
                 document.getElementById('details-transfer').classList.add('active');
                 document.getElementById('payment-warning').style.display = 'block';
             } else if (method === 'qris') {
                 document.getElementById('details-qris').classList.add('active');
+            } else if (method === 'tunai') {
+                document.getElementById('details-tunai').classList.add('active');
             }
         }
 
-        function handleProofSelected(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            proofFile = file;
-
-            const preview = document.getElementById('proof-preview');
-            preview.src = URL.createObjectURL(file);
-            preview.style.display = 'block';
-            document.getElementById('proof-upload-text').innerText = '✅ ' + file.name;
-
-            // Reset previous OCR status
-            const statusEl = document.getElementById('proof-status');
-            statusEl.className = 'proof-status';
-            statusEl.innerText = '';
-        }
 
         async function submitOrder() {
             const items = Object.values(cart);
@@ -2115,51 +2517,14 @@
 
                 placedOrderId = orderData.order_id;
 
-                // ── STEP 2: Verify proof via OCR (if file selected) ──────────
-                if (proofFile) {
-                    btn.innerText = '🔍 Memverifikasi Bukti...';
+                // ── STEP 2: Tidak ada upload OCR lagi ──────────
+                // Menunggu kasir untuk approve
 
-                    const formData = new FormData();
-                    formData.append('proof', proofFile);
-                    formData.append('order_id', placedOrderId);
-                    formData.append('_token', document.querySelector('meta[name="csrf-token"]').content);
 
-                    try {
-                        const verifyResp = await fetch('/orders/verify-proof', {
-                            method: 'POST',
-                            body: formData
-                        });
-                        const verifyData = await verifyResp.json();
-
-                        const statusEl = document.getElementById('proof-status');
-                        if (verifyData.matched) {
-                            statusEl.className = 'proof-status success';
-                            statusEl.innerText = '✅ Nominal sesuai! Pembayaran terverifikasi.';
-                        } else {
-                            statusEl.className = 'proof-status warning';
-                            const det = verifyData.extracted
-                                ? `(terdeteksi Rp ${Number(verifyData.extracted).toLocaleString('id-ID')})`
-                                : '(teks tidak terbaca)';
-                            statusEl.innerText = '⚠️ Nominal tidak sesuai ' + det + '. Akan ditinjau manual.';
-                        }
-
-                        // Pause briefly so user sees the OCR result before receipt opens
-                        await new Promise(r => setTimeout(r, 2000));
-                    } catch (_) {
-                        // OCR network error is non-fatal — order is already saved
-                    }
-                }
-
-                // ── STEP 3: Show receipt & clear cart ───────────────────────
+                // ── STEP 3: Show waiting overlay & start polling ────────────
                 tutupPayment();
-                bukaSuccess(placedOrderId);
+                bukaWaiting(placedOrderId);
 
-                cart = {};
-                updateUI();
-                document.querySelectorAll('.add-circle, .paket-add-btn').forEach(b => {
-                    b.classList.remove('in-cart');
-                    b.innerText = '+';
-                });
 
             } catch (err) {
                 alert('Terjadi kesalahan jaringan.');
@@ -2190,39 +2555,47 @@
             return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
         }
 
-        function buildReceiptHTML(orderId) {
+        function buildReceiptHTML(orderId, orderData) {
             const storeName = '{{ $store ? addslashes($store->name) : "RESTO" }}';
             // In a real app we'd have store address/phone in the DB. We'll use mocked data like in the photo.
             const storeAddress = 'Jl. Suka Ngopi No. 123, Kota Anda<br>Telp: 0812-3456-7890'; 
             const logoPath = '{{ $store && $store->logo ? asset("storage/" . $store->logo) : "" }}';
             
-            const methodUpper = selectedPaymentMethod ? selectedPaymentMethod.toUpperCase() : 'UNKNOWN';
+            const methodUpper = (orderData && orderData.payment_method) ? orderData.payment_method.toUpperCase() : 'UNKNOWN';
             const invoiceNo = generateInvoiceNumber(orderId);
-            const dateTime = formatDateTime();
+            const dateTime = (orderData && orderData.created_at) ? orderData.created_at : formatDateTime();
+            const tableNo = (orderData && orderData.table_number) ? orderData.table_number : '{{ $table }}';
 
             let logoImg = logoPath ? `<img src="${logoPath}" class="rcpt-logo" alt="Logo">` : `<div class="rcpt-logo" style="background:#ddd;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:24px;">R</div>`;
 
             let itemsHtml = '';
             let total = 0;
 
-            Object.values(cart).forEach(item => {
+            const itemsSource = (orderData && orderData.items) ? orderData.items : Object.values(cart);
+
+            itemsSource.forEach(item => {
                 const subtotal = item.price * item.qty;
                 total += subtotal;
                 
                 let itemName = item.name;
-                if (item.sajian) {
-                    itemName += ` - ${item.sajian}`;
+                let details = [];
+                if (item.sajian) details.push(item.sajian);
+                if (item.ons) details.push(item.ons);
+                if (details.length > 0) {
+                    itemName += ` (${details.join(', ')})`;
                 }
 
                 itemsHtml += `
                 <div class="rcpt-item">
                     <div class="rcpt-item-name">${itemName}</div>
                     <div class="rcpt-item-calc">
-                        <span>${item.qty}x &nbsp; Rp ${item.price.toLocaleString('id-ID')}</span>
+                        <span>${item.qty}x &nbsp; Rp ${parseInt(item.price).toLocaleString('id-ID')}</span>
                         <span>Rp ${subtotal.toLocaleString('id-ID')}</span>
                     </div>
                 </div>`;
             });
+
+            const finalTotal = (orderData && orderData.total_price) ? orderData.total_price : total;
 
             return `
                 <div class="rcpt-header">
@@ -2235,7 +2608,7 @@
                     <div class="left">
                         <span>${dateTime}</span>
                         <span>Kasir: admin</span>
-                        <span>Meja: {{ $table }}</span>
+                        <span>Meja: ${tableNo}</span>
                     </div>
                     <div class="right">
                         <span>${invoiceNo}</span>
@@ -2249,7 +2622,7 @@
 
                 <div class="rcpt-total-row">
                     <span>TOTAL</span>
-                    <span>Rp ${total.toLocaleString('id-ID')}</span>
+                    <span>Rp ${parseInt(finalTotal).toLocaleString('id-ID')}</span>
                 </div>
 
                 <div class="rcpt-footer">
@@ -2259,8 +2632,8 @@
             `;
         }
 
-        function bukaSuccess(orderId) {
-            document.getElementById('receipt-panel').innerHTML = buildReceiptHTML(orderId);
+        function bukaSuccess(orderId, orderData = null) {
+            document.getElementById('receipt-panel').innerHTML = buildReceiptHTML(orderId, orderData);
             document.getElementById('success-overlay').classList.add('open');
             document.body.style.overflow = 'hidden';
         }
@@ -2271,6 +2644,36 @@
             
             // Reload page to reset state if needed, or just leave it
             window.location.reload();
+        }
+
+        let pollingInterval = null;
+
+        function bukaWaiting(orderId) {
+            document.getElementById('waiting-overlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            
+            // Mulai polling setiap 3 detik
+            pollingInterval = setInterval(async () => {
+                try {
+                    const res = await fetch(`/orders/${orderId}/status`);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    
+                    if (data.success && (data.payment_status === 'paid' || data.status === 'processing' || data.status === 'done' || data.status === 'ready')) {
+                        clearInterval(pollingInterval);
+                        tutupWaiting();
+                        bukaSuccess(orderId, data);
+                    }
+                } catch (err) {
+                    console.error('Polling error', err);
+                }
+            }, 3000);
+        }
+
+        function tutupWaiting() {
+            document.getElementById('waiting-overlay').classList.remove('open');
+            document.body.style.overflow = '';
+            if (pollingInterval) clearInterval(pollingInterval);
         }
 
         // ── SERVICE WORKER REGISTRATION ──

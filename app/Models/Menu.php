@@ -10,11 +10,13 @@ class Menu extends Model
     /** @use HasFactory<\Database\Factories\MenuFactory> */
     use HasFactory;
 
-    protected $fillable = ['category_id', 'name', 'description', 'price', 'image', 'sajian'];
+    protected $fillable = ['category_id', 'name', 'description', 'price', 'image', 'sajian', 'tambah_ons', 'ons_ukuran', 'minuman_type'];
 
     protected $casts = [
-        'sajian' => 'array',
-        'price'  => 'integer',
+        'sajian'       => 'array',
+        'ons_ukuran'   => 'array',
+        'minuman_type' => 'array',
+        'price'        => 'integer',
     ];
 
     public function category()

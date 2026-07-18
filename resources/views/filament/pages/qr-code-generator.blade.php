@@ -2,31 +2,41 @@
     <style>
         /* ── Print CSS ── */
         @media print {
-            .fi-sidebar,
-            .fi-topbar,
-            .fi-header,
-            .qr-toolbar-section,
-            nav,
-            header,
-            aside {
-                display: none !important;
+            html, body, .fi-layout, .fi-main {
+                height: auto !important;
+                overflow: visible !important;
+                position: static !important;
+                background: white !important;
             }
-
-            body, html { background: white !important; }
-
-            .qr-grid {
+            
+            body * {
+                visibility: hidden;
+            }
+            
+            #qr-print-area, #qr-print-area * {
+                visibility: visible;
+            }
+            
+            #qr-print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
                 display: grid !important;
                 grid-template-columns: repeat(3, 1fr) !important;
                 gap: 0.8cm !important;
                 padding: 0.5cm !important;
+                margin: 0 !important;
             }
 
             .qr-card {
                 break-inside: avoid !important;
                 page-break-inside: avoid !important;
                 box-shadow: none !important;
-                border: 1.5px solid #e5e7eb !important;
+                border: 2px solid #e5e7eb !important;
                 border-radius: 8px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
         }
         

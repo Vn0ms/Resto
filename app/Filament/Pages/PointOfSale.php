@@ -28,11 +28,19 @@ class PointOfSale extends Page
     public string $tableNumber = 'takeaway';
     public string $paymentMethod = 'tunai';
     public string $paymentStatus = 'paid';
-    public int $receivedAmount = 0;
+    public ?int $receivedAmount = null;
     
     // Receipt data for printer modal
     public ?array $receiptData = null;
     public bool $showReceiptModal = false;
+
+    public bool $showVariantModal = false;
+    public ?array $selectedMenuConfig = null;
+    public ?string $selectedSajian = null;
+    public ?string $selectedOns = null;
+    public ?string $selectedMinuman = null;
+    public array $onsOptions = [];
+    public int $hargaPerOns = 0;
 
     public function getMaxContentWidth(): Width|string|null
     {
@@ -64,59 +72,163 @@ class PointOfSale extends Page
         $this->selectedCategory = $categoryId;
     }
 
-    public function addToCart($menuId)
+    public function selectMenu($menuId)
     {
         $menu = Menu::find($menuId);
         if (!$menu) return;
 
-        if (isset($this->cart[$menuId])) {
-            $this->cart[$menuId]['qty']++;
+        $hasSajian = !empty($menu->sajian);
+        $hasOns = (bool) $menu->tambah_ons;
+        $hasMinuman = !empty($menu->minuman_type);
+
+        if ($hasSajian || $hasOns || $hasMinuman) {
+            $this->selectedMenuConfig = $menu->toArray();
+            $this->selectedSajian = null;
+            $this->selectedOns = null;
+            $this->selectedMinuman = null;
+            $this->onsOptions = [];
+            $this->hargaPerOns = $menu->price;
+
+            if ($hasOns) {
+                $onsUkuran = $menu->ons_ukuran ?? [];
+                if (isset($onsUkuran['harga_per_ons']) && $onsUkuran['harga_per_ons'] !== '') {
+                    $this->hargaPerOns = (int) $onsUkuran['harga_per_ons'];
+                }
+
+                $ukuranOrder = ['kecil', 'sedang', 'besar'];
+                $ukuranLabel = ['kecil' => 'Kecil', 'sedang' => 'Sedang', 'besar' => 'Besar'];
+                $hasStructuredOns = false;
+
+                foreach ($ukuranOrder as $uk) {
+                    $data = $onsUkuran[$uk] ?? null;
+                    if ($data && !empty($data['enabled'])) {
+                        $hasStructuredOns = true;
+                        $dari = isset($data['dari']) && $data['dari'] !== '' ? (int) $data['dari'] : null;
+                        $ke = isset($data['ke']) && $data['ke'] !== '' ? (int) $data['ke'] : null;
+                        
+                        if ($dari !== null && $ke !== null && $dari <= $ke) {
+                            for ($i = $dari; $i <= $ke; $i++) {
+                                $this->onsOptions[] = $ukuranLabel[$uk] . " - {$i} ons";
+                            }
+                        } else {
+                            $this->onsOptions[] = $ukuranLabel[$uk];
+                        }
+                    }
+                }
+                
+                // Fallback if no structured data
+                if (!$hasStructuredOns) {
+                    $rawOnsLower = strtolower($menu->tambah_ons ?? '');
+                    if (str_contains($rawOnsLower, 'kecil')) {
+                        for ($i=5; $i<=7; $i++) $this->onsOptions[] = "Kecil - {$i} ons";
+                    }
+                    if (str_contains($rawOnsLower, 'sedang')) {
+                        for ($i=8; $i<=10; $i++) $this->onsOptions[] = "Sedang - {$i} ons";
+                    }
+                    if (str_contains($rawOnsLower, 'besar')) {
+                        for ($i=10; $i<=12; $i++) $this->onsOptions[] = "Besar - {$i} ons";
+                    }
+                }
+            }
+
+            $this->showVariantModal = true;
         } else {
-            $this->cart[$menuId] = [
-                'id' => $menu->id,
-                'name' => $menu->name,
-                'price' => $menu->price,
+            $this->addToCartDirectly($menu->id, $menu->name, $menu->price, $menu->image);
+        }
+    }
+
+    public function closeVariantModal()
+    {
+        $this->showVariantModal = false;
+        $this->selectedMenuConfig = null;
+    }
+
+    public function confirmAddToCart()
+    {
+        if (!$this->selectedMenuConfig) return;
+
+        $menuId = $this->selectedMenuConfig['id'];
+        $name = $this->selectedMenuConfig['name'];
+        $basePrice = $this->selectedMenuConfig['price'];
+        $image = $this->selectedMenuConfig['image'] ?? null;
+        
+        $finalPrice = $basePrice;
+        $notesArr = [];
+
+        if ($this->selectedSajian) {
+            $notesArr[] = $this->selectedSajian;
+        }
+        if ($this->selectedMinuman) {
+            $notesArr[] = $this->selectedMinuman;
+        }
+        if ($this->selectedOns) {
+            $notesArr[] = $this->selectedOns;
+            // parse selectedOns e.g. "Kecil - 2 ons"
+            if (preg_match('/(\d+)\s*ons/i', $this->selectedOns, $matches)) {
+                $onsCount = (int) $matches[1];
+                $finalPrice = $onsCount * $this->hargaPerOns;
+            }
+        }
+
+        $variantNotes = implode(', ', $notesArr);
+
+        $this->addToCartDirectly($menuId, $name, $finalPrice, $image, $variantNotes);
+        $this->closeVariantModal();
+    }
+
+    private function addToCartDirectly($id, $name, $price, $image, $notes = '')
+    {
+        // composite key id_notes so same item with different variants don't merge
+        $cartKey = $id . ($notes ? '_' . md5($notes) : '');
+
+        if (isset($this->cart[$cartKey])) {
+            $this->cart[$cartKey]['qty']++;
+        } else {
+            $this->cart[$cartKey] = [
+                'id' => $id,
+                'name' => $name,
+                'price' => $price,
                 'qty' => 1,
-                'image' => $menu->image,
-                'notes' => '',
+                'image' => $image,
+                'notes' => $notes,
             ];
         }
 
         Notification::make()
-            ->title("{$menu->name} ditambahkan ke keranjang")
+            ->title("{$name} ditambahkan ke keranjang")
             ->success()
             ->send();
     }
 
-    public function incrementQty($menuId)
+    public function incrementQty($cartKey)
     {
-        if (isset($this->cart[$menuId])) {
-            $this->cart[$menuId]['qty']++;
+        if (isset($this->cart[$cartKey])) {
+            $this->cart[$cartKey]['qty']++;
         }
     }
 
-    public function decrementQty($menuId)
+    public function decrementQty($cartKey)
     {
-        if (isset($this->cart[$menuId])) {
-            if ($this->cart[$menuId]['qty'] > 1) {
-                $this->cart[$menuId]['qty']--;
+        if (isset($this->cart[$cartKey])) {
+            if ($this->cart[$cartKey]['qty'] > 1) {
+                $this->cart[$cartKey]['qty']--;
             } else {
-                unset($this->cart[$menuId]);
+                unset($this->cart[$cartKey]);
             }
         }
     }
 
-    public function deleteFromCart($menuId)
+    public function deleteFromCart($cartKey)
     {
-        if (isset($this->cart[$menuId])) {
-            unset($this->cart[$menuId]);
+        if (isset($this->cart[$cartKey])) {
+            unset($this->cart[$cartKey]);
         }
     }
 
-    public function updateCartNotes($menuId, $notes)
+    public function updateCartNotes($cartKey, $notes)
     {
-        if (isset($this->cart[$menuId])) {
-            $this->cart[$menuId]['notes'] = $notes;
+        if (isset($this->cart[$cartKey])) {
+            $this->cart[$cartKey]['notes'] = $notes;
         }
     }
 
@@ -178,7 +290,7 @@ class PointOfSale extends Page
             'total_price' => $subtotal,
             'payment_method' => $this->paymentMethod,
             'payment_status' => $this->paymentStatus,
-            'status' => 'done', // Langsung selesai jika transaksi di POS kasir
+            'status' => 'processing', // Diteruskan ke dapur (KDS) untuk disiapkan
             'notes' => null,
         ]);
 

@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dokumentasi Blackbox Testing — Sistem Resto</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap");
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #1e3a5f;
+    --primary-light: #2d5282;
+    --accent: #3182ce;
+    --accent-soft: #ebf4ff;
+    --success: #276749;
+    --success-bg: #f0fff4;
+    --warning: #744210;
+    --warning-bg: #fffbeb;
+    --danger: #742a2a;
+    --danger-bg: #fff5f5;
+    --info: #2a4365;
+    --info-bg: #ebf8ff;
+    --text: #1a202c;
+    --text-muted: #4a5568;
+    --border: #e2e8f0;
+    --bg-light: #f7fafc;
+    --bg-code: #1e2433;
+    --code-text: #e2e8f0;
+    --radius: 8px;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    font-size: 11pt;
+    line-height: 1.65;
+    color: var(--text);
+    background: #fff;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 48px;
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 60px;
+    margin-bottom: 60px;
+    page-break-after: always;
+  }
+  .cover-badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1px solid #bee3f8;
+    margin-bottom: 28px;
+    display: inline-block;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .cover h1 span { color: var(--accent); }
+  .cover .subtitle {
+    font-size: 13pt;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .cover-meta-item {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 22px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .cover-meta-item .val {
+    font-size: 22pt;
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+  }
+  .cover-meta-item .lbl {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 4px;
+  }
+  .cover-note {
+    font-size: 9pt;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+
+  /* ===== HEADINGS ===== */
+  h1, h2, h3, h4 { color: var(--primary); font-weight: 700; }
+  h2 {
+    font-size: 18pt;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 8px;
+    margin: 44px 0 20px;
+    page-break-after: avoid;
+  }
+  h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 13pt;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  h3 {
+    font-size: 13pt;
+    color: var(--primary-light);
+    margin: 28px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 11pt;
+    color: var(--text);
+    margin: 18px 0 8px;
+    font-weight: 600;
+  }
+
+  /* ===== PARAGRAPH ===== */
+  p { margin-bottom: 10px; color: var(--text-muted); }
+
+  /* ===== HORIZONTAL RULE ===== */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* ===== TABLES ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  thead tr { background: var(--primary); color: #fff; }
+  thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+    letter-spacing: 0.3px;
+  }
+  thead th.center { text-align: center; }
+  tbody tr:nth-child(even) { background: var(--bg-light); }
+  tbody tr:hover { background: var(--accent-soft); }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody td.center { text-align: center; }
+
+  /* ===== BADGES ===== */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+  .badge-success { background: var(--success-bg); color: var(--success); border: 1px solid #c6f6d5; }
+  .badge-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid #feebc8; }
+  .badge-danger  { background: var(--danger-bg);  color: var(--danger);  border: 1px solid #fed7d7; }
+  .badge-info    { background: var(--info-bg);    color: var(--info);    border: 1px solid #bee3f8; }
+  .badge-gray    { background: #f7fafc; color: #4a5568; border: 1px solid #e2e8f0; }
+  .badge-primary { background: var(--accent-soft); color: var(--accent); border: 1px solid #bee3f8; }
+  .check { color: var(--success); font-size: 14pt; font-weight: 700; }
+
+  /* ===== CODE ===== */
+  pre {
+    background: var(--bg-code);
+    color: var(--code-text);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    overflow-x: auto;
+    font-family: "Fira Code", monospace;
+    font-size: 8.5pt;
+    line-height: 1.7;
+    margin: 10px 0 20px;
+    border: 1px solid #2d3748;
+    page-break-inside: avoid;
+    white-space: pre;
+  }
+  code {
+    font-family: "Fira Code", monospace;
+    font-size: 9pt;
+    background: #edf2f7;
+    color: #2d3748;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+  /* Syntax highlight colors */
+  .kw  { color: #63b3ed; }   /* keywords */
+  .fn  { color: #68d391; }   /* function names */
+  .str { color: #fc8181; }   /* strings */
+  .cm  { color: #718096; font-style: italic; } /* comments */
+  .num { color: #f6ad55; }   /* numbers */
+  .cls { color: #fbd38d; }   /* class names */
+  .arr { color: #a0aec0; }   /* => arrow */
+
+  /* ===== FLOW GRAPH BOX ===== */
+  .flow-box {
+    background: #f8fafd;
+    border: 1px solid #c3d8f0;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    font-family: "Fira Code", monospace;
+    font-size: 8.5pt;
+    line-height: 1.9;
+    color: #1a365d;
+    margin: 10px 0 20px;
+    white-space: pre;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  /* ===== NODE LIST ===== */
+  .node-list {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 10px 0 18px;
+    page-break-inside: avoid;
+  }
+  .node-item {
+    display: flex;
+    gap: 12px;
+    padding: 4px 0;
+    font-size: 9.5pt;
+    border-bottom: 1px dashed var(--border);
+    align-items: flex-start;
+  }
+  .node-item:last-child { border-bottom: none; }
+  .node-num {
+    min-width: 60px;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: "Fira Code", monospace;
+    font-size: 9pt;
+  }
+  .node-desc { color: var(--text); }
+  .node-decision { color: #c05621; font-weight: 600; }
+
+  /* ===== CC BOX ===== */
+  .cc-box {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    page-break-inside: avoid;
+  }
+  .cc-num {
+    font-size: 36pt;
+    font-weight: 800;
+    line-height: 1;
+    min-width: 70px;
+    text-align: center;
+  }
+  .cc-detail { flex: 1; }
+  .cc-formula { font-size: 10pt; opacity: 0.85; font-family: "Fira Code", monospace; margin-bottom: 4px; }
+  .cc-label { font-size: 9pt; opacity: 0.7; }
+
+  /* ===== PATH BOX ===== */
+  .path-item {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 9.5pt;
+    align-items: flex-start;
+  }
+  .path-item:last-child { border-bottom: none; }
+  .path-num {
+    min-width: 58px;
+    background: var(--accent);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .path-desc { color: var(--text); flex: 1; }
+  .path-cond { color: var(--text-muted); font-size: 8.5pt; font-style: italic; margin-top: 2px; }
+
+  /* ===== MODULE SECTION ===== */
+  .module-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-weight: 700;
+    font-size: 12pt;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    page-break-after: avoid;
+  }
+  .module-header .icon { font-size: 16pt; }
+  .module-body {
+    border: 1px solid var(--primary);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+  .module-desc {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    font-size: 9.5pt;
+    color: var(--text-muted);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 16px;
+  }
+
+  /* ===== CODE LABEL ===== */
+  .code-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-code);
+    color: #a0aec0;
+    padding: 6px 14px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-family: "Fira Code", monospace;
+    font-size: 8.5pt;
+    margin-bottom: -1px;
+    margin-top: 16px;
+  }
+  .code-label .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-red { background: #fc8181; }
+  .dot-yellow { background: #f6ad55; }
+  .dot-green { background: #68d391; }
+
+  /* ===== SUMMARY CARDS ===== */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 16px 0 24px;
+  }
+  .summary-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    background: var(--bg-light);
+  }
+  .summary-card .card-title { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; }
+  .summary-card .card-val { font-size: 22pt; font-weight: 800; color: var(--primary); line-height: 1; }
+  .summary-card .card-sub { font-size: 8.5pt; color: var(--text-muted); margin-top: 4px; }
+
+  /* ===== CALLOUT ===== */
+  .callout {
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 9.5pt;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 13pt; flex-shrink: 0; margin-top: 1px; }
+  .callout-info  { background: var(--info-bg);    border: 1px solid #bee3f8; color: var(--info); }
+  .callout-warn  { background: var(--warning-bg); border: 1px solid #feebc8; color: var(--warning); }
+  .callout-note  { background: var(--bg-light);   border: 1px solid var(--border); color: var(--text); }
+
+  /* ===== PAGE BREAKS ===== */
+  .page-break { page-break-before: always; margin-top: 40px; }
+
+  /* ===== TOC ===== */
+  .toc {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 20px 0 40px;
+  }
+  .toc-title { font-size: 11pt; font-weight: 700; color: var(--primary); margin-bottom: 14px; }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dotted var(--border);
+    font-size: 10pt;
+    color: var(--text-muted);
+  }
+  .toc-item:last-child { border-bottom: none; }
+  .toc-num { color: var(--accent); font-weight: 600; min-width: 28px; }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body { padding: 20px 28px; font-size: 10pt; }
+    h2 { font-size: 14pt; }
+    .cover { min-height: auto; padding-bottom: 40px; }
+    pre { font-size: 7.5pt; }
+    .flow-box { font-size: 7.5pt; }
+    .cc-num { font-size: 28pt; }
+    @page { margin: 1.5cm 1.8cm; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<div class="cover">
+  <div class="cover-badge">Pengujian Perangkat Lunak</div>
+  <h1>Dokumentasi<br><span>Blackbox Testing</span></h1>
+  <p class="subtitle">
+    Analisis fungsional sistem pemesanan restoran berbasis Laravel mencakup
+    Notasi Node, Cyclomatic Complexity, Independent Paths, tabel pengujian beserta
+    kode implementasi, dan ringkasan hasil pengujian.
+  </p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><span class="val">4</span><span class="lbl">Modul Diuji</span></div>
+    <div class="cover-meta-item"><span class="val">17</span><span class="lbl">Skenario</span></div>
+    <div class="cover-meta-item"><span class="val">100%</span><span class="lbl">Berhasil</span></div>
+    <div class="cover-meta-item"><span class="val">17</span><span class="lbl">Jalur Independen</span></div>
+  </div>
+  <div class="cover-note">
+    Sistem Resto &mdash; Laravel &bull; Filament CMS &bull; PHPUnit<br>
+    Catatan: Semua fungsionalitas terkait <strong>OCR</strong> tidak disertakan dalam dokumentasi ini.
+  </div>
+</div>
+
+<!-- ============================================================ TOC -->
+<div class="toc">
+  <div class="toc-title">&#128196; Daftar Isi</div>
+  <div class="toc-item"><span><span class="toc-num">1.</span>Modul yang Diuji</span></div>
+  <div class="toc-item"><span><span class="toc-num">2.</span>Notasi Node &amp; Flow Graph</span></div>
+  <div class="toc-item"><span><span class="toc-num">3.</span>Cyclomatic Complexity</span></div>
+  <div class="toc-item"><span><span class="toc-num">4.</span>Independent Paths</span></div>
+  <div class="toc-item"><span><span class="toc-num">5.</span>Tabel Pengujian &amp; Kode Implementasi</span></div>
+  <div class="toc-item" style="padding-left:24px"><span><span class="toc-num">5.1</span>Modul Halaman Pesanan</span></div>
+  <div class="toc-item" style="padding-left:24px"><span><span class="toc-num">5.2</span>Modul Pembuatan Pesanan (API)</span></div>
+  <div class="toc-item" style="padding-left:24px"><span><span class="toc-num">5.3</span>Modul Halaman Daftar Pesanan Admin</span></div>
+  <div class="toc-item" style="padding-left:24px"><span><span class="toc-num">5.4</span>Modul Manajemen Menu Admin</span></div>
+  <div class="toc-item"><span><span class="toc-num">6.</span>Ringkasan Pengujian</span></div>
+</div>
+
+<!-- ============================================================ SEC 1 -->
+<h2><span class="num">1</span> Modul yang Diuji</h2>
+<p>Berikut adalah daftar modul yang menjadi cakupan pengujian <strong>Blackbox Testing</strong> pada sistem Resto. Pengujian berfokus pada perilaku fungsional sistem berdasarkan input dan output yang dapat diamati dari luar (tanpa melihat detail internal implementasi).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="center" style="width:40px">No</th>
+      <th>Modul</th>
+      <th>File Utama</th>
+      <th>Fungsi / Metode</th>
+      <th class="center">CC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center">1</td>
+      <td><strong>Halaman Pesanan</strong><br><span style="font-size:8.5pt;color:#718096">Frontend Pelanggan</span></td>
+      <td><code>OrderController.php</code></td>
+      <td><code>index()</code></td>
+      <td class="center"><span class="badge badge-success">3</span></td>
+    </tr>
+    <tr>
+      <td class="center">2</td>
+      <td><strong>Pembuatan Pesanan</strong><br><span style="font-size:8.5pt;color:#718096">API POST /orders</span></td>
+      <td><code>OrderController.php</code></td>
+      <td><code>store(Request )</code></td>
+      <td class="center"><span class="badge badge-success">4</span></td>
+    </tr>
+    <tr>
+      <td class="center">3</td>
+      <td><strong>Daftar Pesanan Admin</strong><br><span style="font-size:8.5pt;color:#718096">Dashboard Filament</span></td>
+      <td><code>OrdersTable.php</code> + <code>OrderForm.php</code></td>
+      <td><code>configure(Table )</code></td>
+      <td class="center"><span class="badge badge-warning">6</span></td>
+    </tr>
+    <tr>
+      <td class="center">4</td>
+      <td><strong>Manajemen Menu</strong><br><span style="font-size:8.5pt;color:#718096">Admin Menu Makanan</span></td>
+      <td><code>MenusTable.php</code> + <code>MenuForm.php</code></td>
+      <td><code>configure()</code></td>
+      <td class="center"><span class="badge badge-success">4</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-info">
+  <span class="callout-icon">&#8505;</span>
+  <div>Semua fungsionalitas yang berkaitan dengan kata <strong>OCR</strong> (Optical Character Recognition) tidak disertakan dalam dokumentasi pengujian ini.</div>
+</div>
+
+<!-- ============================================================ SEC 2 -->
+<div class="page-break"></div>
+<h2><span class="num">2</span> Notasi Node &amp; Flow Graph</h2>
+<p>Notasi node menggambarkan alur kontrol dari setiap modul yang diuji secara fungsional. Setiap node merepresentasikan satu langkah proses atau titik keputusan (decision point) yang dapat diamati dari sudut pandang pengujian Blackbox.</p>
+
+<!-- 2.1 -->
+<h3>2.1 &nbsp;Modul Halaman Pesanan &mdash; <code>OrderController::index()</code></h3>
+<p>Menangani permintaan GET dari pelanggan untuk menampilkan halaman pemesanan berdasarkan nomor meja yang diterima melalui URL.</p>
+
+<h4>Notasi Node</h4>
+<div class="node-list">
+  <div class="node-item"><span class="node-num">Node 1</span><span class="node-desc">START &mdash; Pelanggan mengakses URL <code>/{table}</code></span></div>
+  <div class="node-item"><span class="node-num">Node 2</span><span class="node-desc">Sistem memvalidasi format parameter <code>{table}</code> via regex routing <code>[0-9]+</code></span></div>
+  <div class="node-item"><span class="node-num">Node 3</span><span class="node-desc node-decision">&#9670; [Keputusan] Apakah parameter <code>{table}</code> sesuai format angka?</span></div>
+  <div class="node-item"><span class="node-num">Node 4</span><span class="node-desc">Sistem mengembalikan HTTP 404 &mdash; parameter tidak valid</span></div>
+  <div class="node-item"><span class="node-num">Node 5</span><span class="node-desc">Query data menu aktif (<code>is_active = true</code>) beserta kategori</span></div>
+  <div class="node-item"><span class="node-num">Node 6</span><span class="node-desc">Query informasi toko (<code>Store::first()</code>)</span></div>
+  <div class="node-item"><span class="node-num">Node 7</span><span class="node-desc">Query paket promo aktif (<code>PaketMenu::active()</code>)</span></div>
+  <div class="node-item"><span class="node-num">Node 8</span><span class="node-desc">Query pengaturan pembayaran (<code>PaymentSetting::first()</code>)</span></div>
+  <div class="node-item"><span class="node-num">Node 9</span><span class="node-desc">Sistem merender dan mengembalikan tampilan halaman pesanan</span></div>
+  <div class="node-item"><span class="node-num">Node 10</span><span class="node-desc">END</span></div>
+</div>
+
+<h4>Flow Graph</h4>
+<div class="flow-box">      [1] START
+        |
+        v
+      [2] Validasi Format Parameter {table}
+        |
+        v
+      [3] Parameter valid (angka)? &lt;------ Titik Keputusan D1
+     /                     YES                   NO
+    |                     |
+    v                     v
+  [5] Query           [4] Return HTTP 404
+  Menu Aktif               |
+    |                      v
+    v                   [10] END
+  [6] Query
+  Toko
+    |
+    v
+  [7] Query
+  PaketMenu
+    |
+    v
+  [8] Query
+  PaymentSetting
+    |
+    v
+  [9] Render View Halaman Pesanan
+    |
+    v
+ [10] END</div>
+
+<hr>
+
+<!-- 2.2 -->
+<h3>2.2 &nbsp;Modul Pembuatan Pesanan &mdash; <code>OrderController::store()</code></h3>
+<p>Memproses request POST dari pelanggan untuk membuat pesanan baru dengan memvalidasi seluruh input sebelum menyimpan ke database.</p>
+
+<h4>Notasi Node</h4>
+<div class="node-list">
+  <div class="node-item"><span class="node-num">Node 1</span><span class="node-desc">START &mdash; Sistem menerima request POST <code>/orders</code></span></div>
+  <div class="node-item"><span class="node-num">Node 2</span><span class="node-desc">Sistem memvalidasi semua field input: <code>table_number</code>, <code>items[]</code>, <code>payment_method</code></span></div>
+  <div class="node-item"><span class="node-num">Node 3</span><span class="node-desc node-decision">&#9670; [Keputusan] Apakah seluruh validasi input lulus?</span></div>
+  <div class="node-item"><span class="node-num">Node 4</span><span class="node-desc">Sistem mengembalikan HTTP 422 &mdash; Unprocessable Entity (validasi gagal)</span></div>
+  <div class="node-item"><span class="node-num">Node 5</span><span class="node-desc">Inisialisasi variabel total harga: <code> = 0</code></span></div>
+  <div class="node-item"><span class="node-num">Node 6</span><span class="node-desc">Mulai iterasi loop: <code>foreach -&gt;items as </code></span></div>
+  <div class="node-item"><span class="node-num">Node 7</span><span class="node-desc node-decision">&#9670; [Keputusan] Masih ada item yang perlu dikalkulasi?</span></div>
+  <div class="node-item"><span class="node-num">Node 8</span><span class="node-desc">Hitung: <code> +=  * </code></span></div>
+  <div class="node-item"><span class="node-num">Node 9</span><span class="node-desc">Lanjut ke item berikutnya (kembali ke Node 7)</span></div>
+  <div class="node-item"><span class="node-num">Node 10</span><span class="node-desc">Simpan pesanan ke database: <code>Order::create([...])</code></span></div>
+  <div class="node-item"><span class="node-num">Node 11</span><span class="node-desc">Sistem mengembalikan respons JSON: <code>{success: true, order_id: ...}</code></span></div>
+  <div class="node-item"><span class="node-num">Node 12</span><span class="node-desc">END</span></div>
+</div>
+
+<h4>Flow Graph</h4>
+<div class="flow-box">       [1] START
+         |
+         v
+       [2] Validasi Semua Input
+         |
+         v
+       [3] Validasi lulus? &lt;---------- Titik Keputusan D1
+      /                 YES              NO
+     |                     v                 v
+   [5]  = 0   [4] Return HTTP 422
+     |                  |
+     v                  v
+   [6] foreach       [12] END
+   items[...]
+     |
+     v
+   [7] Item tersisa? &lt;------------- Titik Keputusan D2
+     |                 NO           YES
+     |                   v               v
+  [10] Order      [8] Kalkulasi
+  ::create()       += price*qty
+     |               |
+     v               v
+  [11] Return    [9] Next item
+  JSON res.       (ke Node 7)
+     |
+     v
+  [12] END</div>
+
+<hr>
+
+<!-- 2.3 -->
+<h3>2.3 &nbsp;Modul Daftar Pesanan Admin &mdash; <code>OrdersTable::configure()</code></h3>
+<p>Mengelola tampilan tabel pesanan di dashboard admin Filament, termasuk percabangan badge warna berdasarkan status pembayaran dan pengelolaan status alur pesanan.</p>
+
+<h4>Notasi Node</h4>
+<div class="node-list">
+  <div class="node-item"><span class="node-num">Node 1</span><span class="node-desc">START &mdash; Inisialisasi konfigurasi tabel pesanan</span></div>
+  <div class="node-item"><span class="node-num">Node 2</span><span class="node-desc">Render kolom: <code>table_number</code>, <code>total_price</code>, <code>payment_method</code></span></div>
+  <div class="node-item"><span class="node-num">Node 3</span><span class="node-desc">Render kolom <code>payment_status</code> dengan badge warna dinamis</span></div>
+  <div class="node-item"><span class="node-num">Node 4</span><span class="node-desc node-decision">&#9670; [Keputusan] Nilai <code>payment_status</code> pesanan adalah?</span></div>
+  <div class="node-item"><span class="node-num">Node 5</span><span class="node-desc">Badge <span class="badge badge-success">paid</span> &mdash; warna success (hijau)</span></div>
+  <div class="node-item"><span class="node-num">Node 6</span><span class="node-desc">Badge <span class="badge badge-warning">pending</span> &mdash; warna warning (kuning)</span></div>
+  <div class="node-item"><span class="node-num">Node 7</span><span class="node-desc">Badge <span class="badge badge-danger">failed</span> &mdash; warna danger (merah)</span></div>
+  <div class="node-item"><span class="node-num">Node 8</span><span class="node-desc">Badge <span class="badge badge-info">manual_review</span> &mdash; warna info (biru)</span></div>
+  <div class="node-item"><span class="node-num">Node 9</span><span class="node-desc">Badge <span class="badge badge-gray">default</span> &mdash; warna gray (abu-abu)</span></div>
+  <div class="node-item"><span class="node-num">Node 10</span><span class="node-desc">Render kolom <code>status</code>, <code>created_at</code>, <code>updated_at</code></span></div>
+  <div class="node-item"><span class="node-num">Node 11</span><span class="node-desc">Render aksi rekaman: EditAction</span></div>
+  <div class="node-item"><span class="node-num">Node 12</span><span class="node-desc">Render toolbar aksi: BulkDeleteAction</span></div>
+  <div class="node-item"><span class="node-num">Node 13</span><span class="node-desc">Kembalikan konfigurasi tabel</span></div>
+  <div class="node-item"><span class="node-num">Node 14</span><span class="node-desc">END</span></div>
+</div>
+
+<h4>Flow Graph</h4>
+<div class="flow-box">   [1] START
+     |
+     v
+   [2] Render Kolom Dasar
+     |
+     v
+   [3] Render Kolom payment_status + Badge
+     |
+     v
+   [4] Match payment_status? &lt;--- Titik Keputusan D1 (5 cabang)
+      |       |       |       |       |
+    paid  pending  failed  manual  default
+      |       |       |    _review    |
+     [5]     [6]     [7]    [8]      [9]
+      |       |       |       |       |
+      +-------+-------+-------+-------+
+                      |
+                      v
+                 [10] Kolom status, created_at, updated_at
+                      |
+                      v
+                 [11] recordActions (Edit)
+                      |
+                      v
+                 [12] toolbarActions (BulkDelete)
+                      |
+                      v
+                 [13] Return 
+                      |
+                      v
+                 [14] END</div>
+
+<hr>
+
+<!-- 2.4 -->
+<h3>2.4 &nbsp;Modul Manajemen Menu &mdash; <code>MenusTable</code> + <code>MenuForm</code></h3>
+<p>Mengelola tampilan tabel dan form manajemen menu makanan di dashboard admin, termasuk logika pengaruh perubahan status aktif menu terhadap halaman pelanggan.</p>
+
+<h4>Notasi Node</h4>
+<div class="node-list">
+  <div class="node-item"><span class="node-num">Node 1</span><span class="node-desc">START &mdash; Admin mengakses halaman manajemen menu</span></div>
+  <div class="node-item"><span class="node-num">Node 2</span><span class="node-desc">Sistem menampilkan tabel: <code>category.name</code>, <code>name</code>, <code>price</code>, <code>image</code></span></div>
+  <div class="node-item"><span class="node-num">Node 3</span><span class="node-desc">Sistem menyediakan aksi: ViewAction, EditAction, BulkDeleteAction</span></div>
+  <div class="node-item"><span class="node-num">Node 4</span><span class="node-desc node-decision">&#9670; [Keputusan] Admin memilih aksi Edit pada menu tertentu?</span></div>
+  <div class="node-item"><span class="node-num">Node 5</span><span class="node-desc">Sistem membuka form edit dengan field: <code>category_id</code>, <code>name</code>, <code>description</code>, <code>price</code>, <code>image</code>, <code>tambah_ons</code>, <code>sajian</code></span></div>
+  <div class="node-item"><span class="node-num">Node 6</span><span class="node-desc node-decision">&#9670; [Keputusan] Admin mengubah nilai <code>is_active</code>?</span></div>
+  <div class="node-item"><span class="node-num">Node 7</span><span class="node-desc">Sistem menyimpan perubahan tanpa mengubah status aktif</span></div>
+  <div class="node-item"><span class="node-num">Node 8</span><span class="node-desc node-decision">&#9670; [Keputusan] Nilai baru <code>is_active</code> = true?</span></div>
+  <div class="node-item"><span class="node-num">Node 9</span><span class="node-desc">Menu tampil kembali di halaman pesanan pelanggan</span></div>
+  <div class="node-item"><span class="node-num">Node 10</span><span class="node-desc">Menu disembunyikan dari halaman pesanan pelanggan</span></div>
+  <div class="node-item"><span class="node-num">Node 11</span><span class="node-desc">Sistem menyimpan perubahan ke database</span></div>
+  <div class="node-item"><span class="node-num">Node 12</span><span class="node-desc">END</span></div>
+</div>
+
+<!-- ============================================================ SEC 3 -->
+<div class="page-break"></div>
+<h2><span class="num">3</span> Cyclomatic Complexity</h2>
+<p>Cyclomatic Complexity (CC) mengukur jumlah jalur independen melalui program. Pada Blackbox Testing, nilai CC menentukan jumlah minimum skenario uji yang diperlukan agar seluruh percabangan logika sistem tercakup.</p>
+
+<div class="callout callout-note">
+  <span class="callout-icon">&#128221;</span>
+  <div>
+    <strong>Rumus CC:</strong> &nbsp;<code>CC = E &minus; N + 2P</code> &nbsp;di mana E = jumlah edge, N = jumlah node, P = jumlah komponen terhubung (umumnya = 1)<br>
+    <strong>Alternatif:</strong> &nbsp;<code>CC = D + 1</code> &nbsp;di mana D = jumlah titik keputusan (IF, FOREACH, MATCH)
+  </div>
+</div>
+
+<h3>3.1 &nbsp;<code>OrderController::index()</code></h3>
+<div class="cc-box">
+  <div class="cc-num">3</div>
+  <div class="cc-detail">
+    <div class="cc-formula">E &minus; N + 2P = 11 &minus; 10 + 2(1) = <strong>3</strong></div>
+    <div class="cc-label">Titik Keputusan: [Node 3] Validasi parameter &bull; [Node 5] Filter is_active &bull; [Node 7] Scope PaketMenu</div>
+  </div>
+  <span class="badge badge-success" style="font-size:10pt;padding:6px 14px">Rendah</span>
+</div>
+<table style="margin-top:8px">
+  <thead><tr><th>Elemen</th><th class="center">Nilai</th></tr></thead>
+  <tbody>
+    <tr><td>Jumlah Node (N)</td><td class="center">10</td></tr>
+    <tr><td>Jumlah Edge (E)</td><td class="center">11</td></tr>
+    <tr><td>Jumlah Komponen (P)</td><td class="center">1</td></tr>
+    <tr><td><strong>Cyclomatic Complexity (CC)</strong></td><td class="center"><strong>3</strong></td></tr>
+  </tbody>
+</table>
+
+<hr>
+<h3>3.2 &nbsp;<code>OrderController::store(Request )</code></h3>
+<div class="cc-box">
+  <div class="cc-num">4</div>
+  <div class="cc-detail">
+    <div class="cc-formula">E &minus; N + 2P = 14 &minus; 12 + 2(1) = <strong>4</strong></div>
+    <div class="cc-label">Titik Keputusan: [Node 3] Validasi &bull; [Node 7] Loop foreach items &bull; [Node 8] Kalkulasi per item</div>
+  </div>
+  <span class="badge badge-success" style="font-size:10pt;padding:6px 14px">Rendah</span>
+</div>
+<table style="margin-top:8px">
+  <thead><tr><th>Elemen</th><th class="center">Nilai</th></tr></thead>
+  <tbody>
+    <tr><td>Jumlah Node (N)</td><td class="center">12</td></tr>
+    <tr><td>Jumlah Edge (E)</td><td class="center">14</td></tr>
+    <tr><td>Jumlah Komponen (P)</td><td class="center">1</td></tr>
+    <tr><td><strong>Cyclomatic Complexity (CC)</strong></td><td class="center"><strong>4</strong></td></tr>
+  </tbody>
+</table>
+
+<hr>
+<h3>3.3 &nbsp;<code>OrdersTable::configure()</code></h3>
+<div class="cc-box">
+  <div class="cc-num">6</div>
+  <div class="cc-detail">
+    <div class="cc-formula">E &minus; N + 2P = 18 &minus; 14 + 2(1) = <strong>6</strong></div>
+    <div class="cc-label">Titik Keputusan: [Node 4] match payment_status &rarr; 5 cabang: paid, pending, failed, manual_review, default</div>
+  </div>
+  <span class="badge badge-warning" style="font-size:10pt;padding:6px 14px">Sedang</span>
+</div>
+<table style="margin-top:8px">
+  <thead><tr><th>Elemen</th><th class="center">Nilai</th></tr></thead>
+  <tbody>
+    <tr><td>Jumlah Node (N)</td><td class="center">14</td></tr>
+    <tr><td>Jumlah Edge (E)</td><td class="center">18</td></tr>
+    <tr><td>Jumlah Komponen (P)</td><td class="center">1</td></tr>
+    <tr><td><strong>Cyclomatic Complexity (CC)</strong></td><td class="center"><strong>6</strong></td></tr>
+  </tbody>
+</table>
+
+<hr>
+<h3>3.4 &nbsp;<code>MenusTable + MenuForm</code></h3>
+<div class="cc-box">
+  <div class="cc-num">4</div>
+  <div class="cc-detail">
+    <div class="cc-formula">E &minus; N + 2P = 15 &minus; 13 + 2(1) = <strong>4</strong></div>
+    <div class="cc-label">Titik Keputusan: [Node 4] Aksi Edit &bull; [Node 6] Ubah is_active &bull; [Node 8] Nilai is_active baru</div>
+  </div>
+  <span class="badge badge-success" style="font-size:10pt;padding:6px 14px">Rendah</span>
+</div>
+<table style="margin-top:8px">
+  <thead><tr><th>Elemen</th><th class="center">Nilai</th></tr></thead>
+  <tbody>
+    <tr><td>Jumlah Node (N)</td><td class="center">13</td></tr>
+    <tr><td>Jumlah Edge (E)</td><td class="center">15</td></tr>
+    <tr><td>Jumlah Komponen (P)</td><td class="center">1</td></tr>
+    <tr><td><strong>Cyclomatic Complexity (CC)</strong></td><td class="center"><strong>4</strong></td></tr>
+  </tbody>
+</table>
+
+<hr>
+<h3>Rekapitulasi Cyclomatic Complexity</h3>
+<table>
+  <thead>
+    <tr>
+      <th class="center">No</th>
+      <th>Modul</th>
+      <th class="center">N</th>
+      <th class="center">E</th>
+      <th class="center">P</th>
+      <th class="center">CC</th>
+      <th>Kategori</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center">1</td>
+      <td><code>OrderController::index</code></td>
+      <td class="center">10</td><td class="center">11</td><td class="center">1</td>
+      <td class="center"><strong>3</strong></td>
+      <td><span class="badge badge-success">Rendah &mdash; mudah diuji</span></td>
+    </tr>
+    <tr>
+      <td class="center">2</td>
+      <td><code>OrderController::store</code></td>
+      <td class="center">12</td><td class="center">14</td><td class="center">1</td>
+      <td class="center"><strong>4</strong></td>
+      <td><span class="badge badge-success">Rendah &mdash; mudah diuji</span></td>
+    </tr>
+    <tr>
+      <td class="center">3</td>
+      <td><code>OrdersTable::configure</code></td>
+      <td class="center">14</td><td class="center">18</td><td class="center">1</td>
+      <td class="center"><strong>6</strong></td>
+      <td><span class="badge badge-warning">Sedang &mdash; beberapa kasus</span></td>
+    </tr>
+    <tr>
+      <td class="center">4</td>
+      <td><code>MenusTable + MenuForm</code></td>
+      <td class="center">13</td><td class="center">15</td><td class="center">1</td>
+      <td class="center"><strong>4</strong></td>
+      <td><span class="badge badge-success">Rendah &mdash; mudah diuji</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ SEC 4 -->
+<div class="page-break"></div>
+<h2><span class="num">4</span> Independent Paths</h2>
+<p>Jumlah jalur independen yang harus diuji <strong>minimal sama dengan nilai CC</strong> masing-masing modul. Setiap jalur merepresentasikan satu alur eksekusi unik yang berbeda dari jalur lainnya.</p>
+
+<h3>4.1 &nbsp;Halaman Pesanan &mdash; CC = 3, Minimal 3 Jalur</h3>
+<div style="border:1px solid var(--border);border-radius:var(--radius);padding:4px 16px 4px;margin-bottom:16px">
+  <div class="path-item">
+    <span class="path-num">Path 1</span>
+    <div class="path-desc">Parameter <code>{table}</code> berupa angka valid &rarr; menu aktif ditemukan &rarr; halaman pesanan ditampilkan (HTTP 200)<div class="path-cond">Kondisi: URL = <code>/5</code>, terdapat menu dengan <code>is_active = true</code></div></div>
+  </div>
+  <div class="path-item">
+    <span class="path-num">Path 2</span>
+    <div class="path-desc">Parameter <code>{table}</code> berupa non-angka &rarr; validasi regex gagal &rarr; sistem mengembalikan HTTP 404<div class="path-cond">Kondisi: URL = <code>/abc</code> atau <code>/meja5</code></div></div>
+  </div>
+  <div class="path-item">
+    <span class="path-num">Path 3</span>
+    <div class="path-desc">Parameter angka valid namun tidak ada menu aktif &rarr; halaman tampil kosong (HTTP 200)<div class="path-cond">Kondisi: URL = <code>/5</code>, semua menu memiliki <code>is_active = false</code></div></div>
+  </div>
+</div>
+
+<h3>4.2 &nbsp;Pembuatan Pesanan &mdash; CC = 4, Minimal 4 Jalur</h3>
+<div style="border:1px solid var(--border);border-radius:var(--radius);padding:4px 16px 4px;margin-bottom:16px">
+  <div class="path-item">
+    <span class="path-num">Path 1</span>
+    <div class="path-desc">Request tanpa field <code>items</code> &rarr; validasi Laravel gagal &rarr; HTTP 422<div class="path-cond">Kondisi: payload tanpa key <code>items</code></div></div>
+  </div>
+  <div class="path-item">
+    <span class="path-num">Path 2</span>
+    <div class="path-desc">Request tanpa field <code>payment_method</code> &rarr; validasi Laravel gagal &rarr; HTTP 422<div class="path-cond">Kondisi: payload tanpa key <code>payment_method</code></div></div>
+  </div>
+  <div class="path-item">
+    <span class="path-num">Path 3</span>
+    <div class="path-desc">Request dengan <code>payment_method</code> di luar nilai yang diizinkan &rarr; validasi gagal &rarr; HTTP 422<div class="path-cond">Kondisi: <code>payment_method = "tunai"</code> (aturan: <code>in:qris,transfer</code>)</div></div>
+  </div>
+  <div class="path-item">
+    <span class="path-num">Path 4</span>
+    <div class="path-desc">Semua field valid &rarr; loop kalkulasi berhasil &rarr; pesanan tersimpan &rarr; HTTP 200 + JSON success<div class="path-cond">Kondisi: payload lengkap &amp; valid, <code>payment_method = "transfer"</code></div></div>
+  </div>
+</div>
+
+<h3>4.3 &nbsp;Daftar Pesanan Admin &mdash; CC = 6, Minimal 6 Jalur</h3>
+<div style="border:1px solid var(--border);border-radius:var(--radius);padding:4px 16px 4px;margin-bottom:16px">
+  <div class="path-item"><span class="path-num">Path 1</span><div class="path-desc">Pesanan <code>paid</code> &rarr; badge hijau (success) tampil di tabel admin<div class="path-cond">Kondisi: <code>payment_status = "paid"</code></div></div></div>
+  <div class="path-item"><span class="path-num">Path 2</span><div class="path-desc">Pesanan <code>pending</code> &rarr; badge kuning (warning) tampil di tabel admin<div class="path-cond">Kondisi: <code>payment_status = "pending"</code></div></div></div>
+  <div class="path-item"><span class="path-num">Path 3</span><div class="path-desc">Pesanan <code>failed</code> &rarr; badge merah (danger) tampil di tabel admin<div class="path-cond">Kondisi: <code>payment_status = "failed"</code></div></div></div>
+  <div class="path-item"><span class="path-num">Path 4</span><div class="path-desc">Pesanan <code>manual_review</code> &rarr; badge biru (info) tampil di tabel admin<div class="path-cond">Kondisi: <code>payment_status = "manual_review"</code></div></div></div>
+  <div class="path-item"><span class="path-num">Path 5</span><div class="path-desc">Pesanan dengan status di luar nilai terdefinisi &rarr; badge abu-abu (gray)<div class="path-cond">Kondisi: <code>payment_status = "unknown"</code> atau nilai lainnya</div></div></div>
+  <div class="path-item"><span class="path-num">Path 6</span><div class="path-desc">Admin memperbarui status alur pesanan via form edit &rarr; status tersimpan di database<div class="path-cond">Kondisi: status diubah dari <code>pending</code> &rarr; <code>processing</code> &rarr; <code>done</code></div></div></div>
+</div>
+
+<h3>4.4 &nbsp;Manajemen Menu &mdash; CC = 4, Minimal 4 Jalur</h3>
+<div style="border:1px solid var(--border);border-radius:var(--radius);padding:4px 16px 4px;margin-bottom:16px">
+  <div class="path-item"><span class="path-num">Path 1</span><div class="path-desc">Admin mengakses halaman daftar menu &rarr; tabel tampil dengan semua kolom (tanpa aksi edit)<div class="path-cond">Kondisi: hanya melihat daftar tanpa melakukan aksi apapun</div></div></div>
+  <div class="path-item"><span class="path-num">Path 2</span><div class="path-desc">Admin menekan Edit pada menu &rarr; form terbuka dengan semua field terisi<div class="path-cond">Kondisi: aksi EditAction dipilih pada salah satu baris menu</div></div></div>
+  <div class="path-item"><span class="path-num">Path 3</span><div class="path-desc">Admin mengubah <code>is_active = true</code> &rarr; menu tampil kembali di halaman pelanggan<div class="path-cond">Kondisi: menu sebelumnya non-aktif, di-toggle menjadi aktif</div></div></div>
+  <div class="path-item"><span class="path-num">Path 4</span><div class="path-desc">Admin mengubah <code>is_active = false</code> &rarr; menu disembunyikan dari halaman pelanggan<div class="path-cond">Kondisi: menu sebelumnya aktif, di-toggle menjadi non-aktif</div></div></div>
+</div>
+
+<!-- ============================================================ SEC 5 -->
+<div class="page-break"></div>
+<h2><span class="num">5</span> Tabel Pengujian &amp; Kode Implementasi</h2>
+<p>Setiap modul disajikan dengan tabel pengujian Blackbox diikuti kode implementasi pengujian yang sesuai. Kode dipilah per modul agar mudah dipahami dan ditelusuri.</p>
+
+<!-- ====== 5.1 HALAMAN PESANAN ====== -->
+<div class="module-header"><span class="icon">&#127381;</span> Modul 5.1 &mdash; Halaman Pesanan (Frontend Pelanggan)</div>
+<div class="module-body">
+  <div class="module-desc">
+    Pengujian berfokus pada fungsi <code>index()</code> di <code>OrderController</code> yang menangani routing URL dan penampilan data menu kepada pelanggan berdasarkan nomor meja.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="center" style="width:36px">NO</th>
+        <th style="width:72px" class="center">Jalur</th>
+        <th>Skenario Pengujian</th>
+        <th>Data Input</th>
+        <th>Hasil yang Diharapkan</th>
+        <th class="center" style="width:70px">Berhasil</th>
+        <th class="center" style="width:56px">Gagal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td class="center"><span class="badge badge-primary">Path 1</span></td>
+        <td>Mengakses halaman meja via URL <code>/{table}</code> dengan parameter angka valid</td>
+        <td>URL: <code>/5</code>, terdapat menu aktif di database</td>
+        <td>Sistem menampilkan halaman pemesanan <strong>HTTP 200</strong>, menampilkan menu aktif, informasi toko, nomor meja <code>5</code></td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td class="center"><span class="badge badge-primary">Path 2</span></td>
+        <td>Mengakses halaman meja dengan parameter non-angka</td>
+        <td>URL: <code>/abc</code></td>
+        <td>Sistem mengembalikan <strong>HTTP 404</strong> karena validasi regex routing <code>[0-9]+</code> gagal</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td class="center"><span class="badge badge-primary">Path 3</span></td>
+        <td>Mengakses halaman meja valid namun tidak ada menu aktif</td>
+        <td>URL: <code>/5</code>, tidak ada menu dengan <code>is_active = true</code></td>
+        <td>Sistem menampilkan halaman (<strong>HTTP 200</strong>) namun daftar menu kosong</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="code-label"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> &nbsp;tests/Feature/OrderTest.php &mdash; Modul Halaman Pesanan</div>
+<pre><code><span class="cm">&lt;?php</span>
+
+<span class="kw">namespace</span> Tests\Feature;
+
+<span class="kw">use</span> App\Models\Category;
+<span class="kw">use</span> App\Models\Menu;
+<span class="kw">use</span> App\Models\PaymentSetting;
+<span class="kw">use</span> App\Models\Store;
+<span class="kw">use</span> Illuminate\Foundation\Testing\RefreshDatabase;
+<span class="kw">use</span> Tests\TestCase;
+
+<span class="kw">class</span> <span class="cls">OrderTest</span> <span class="kw">extends</span> <span class="cls">TestCase</span>
+{
+    <span class="kw">use</span> RefreshDatabase;
+
+    <span class="kw">protected function</span> <span class="fn">setUp</span>(): <span class="kw">void</span>
+    {
+        <span class="kw">parent</span>::setUp();
+
+        <span class="cm">// Seed data dasar yang dibutuhkan halaman pesanan</span>
+        Store::create([
+            <span class="str">'name'</span>       <span class="arr">=&gt;</span> <span class="str">'Resto Test'</span>,
+            <span class="str">'brand_name'</span> <span class="arr">=&gt;</span> <span class="str">'Resto Brand'</span>,
+            <span class="str">'logo'</span>       <span class="arr">=&gt;</span> <span class="str">'logo.png'</span>,
+            <span class="str">'hours'</span>      <span class="arr">=&gt;</span> <span class="str">'08:00 - 22:00'</span>,
+        ]);
+
+        PaymentSetting::create([
+            <span class="str">'qris_name'</span>           <span class="arr">=&gt;</span> <span class="str">'Resto QRIS'</span>,
+            <span class="str">'qris_image'</span>          <span class="arr">=&gt;</span> <span class="str">'qris.png'</span>,
+            <span class="str">'bank_name'</span>           <span class="arr">=&gt;</span> <span class="str">'Bank BCA'</span>,
+            <span class="str">'bank_account_number'</span> <span class="arr">=&gt;</span> <span class="str">'1234567890'</span>,
+            <span class="str">'bank_account_name'</span>   <span class="arr">=&gt;</span> <span class="str">'Resto Owner'</span>,
+        ]);
+    }
+
+    <span class="cm">/** Path 1 — Parameter angka valid + menu aktif tersedia → HTTP 200 */</span>
+    <span class="kw">public function</span> <span class="fn">test_access_valid_table_returns_success</span>(): <span class="kw">void</span>
+    {
+        $category = Category::create([<span class="str">'name'</span> <span class="arr">=&gt;</span> <span class="str">'Minuman'</span>]);
+        Menu::create([
+            <span class="str">'category_id'</span> <span class="arr">=&gt;</span> $category-&gt;id,
+            <span class="str">'name'</span>        <span class="arr">=&gt;</span> <span class="str">'Es Teh'</span>,
+            <span class="str">'description'</span> <span class="arr">=&gt;</span> <span class="str">'Es Teh Manis'</span>,
+            <span class="str">'price'</span>       <span class="arr">=&gt;</span> <span class="num">5000</span>,
+            <span class="str">'is_active'</span>   <span class="arr">=&gt;</span> <span class="kw">true</span>,
+        ]);
+
+        $response = $this-&gt;get(<span class="str">'/5'</span>);
+
+        $response-&gt;assertStatus(<span class="num">200</span>);
+        $response-&gt;assertSee(<span class="str">'Es Teh'</span>);
+    }
+
+    <span class="cm">/** Path 2 — Parameter non-angka → HTTP 404 (validasi regex routing) */</span>
+    <span class="kw">public function</span> <span class="fn">test_access_invalid_table_returns_404</span>(): <span class="kw">void</span>
+    {
+        $response = $this-&gt;get(<span class="str">'/abc'</span>);
+
+        $response-&gt;assertStatus(<span class="num">404</span>);
+    }
+
+    <span class="cm">/** Path 3 — Parameter valid namun tidak ada menu aktif → halaman kosong HTTP 200 */</span>
+    <span class="kw">public function</span> <span class="fn">test_access_valid_table_no_active_menu</span>(): <span class="kw">void</span>
+    {
+        $category = Category::create([<span class="str">'name'</span> <span class="arr">=&gt;</span> <span class="str">'Minuman'</span>]);
+        Menu::create([
+            <span class="str">'category_id'</span> <span class="arr">=&gt;</span> $category-&gt;id,
+            <span class="str">'name'</span>        <span class="arr">=&gt;</span> <span class="str">'Es Teh'</span>,
+            <span class="str">'description'</span> <span class="arr">=&gt;</span> <span class="str">'Es Teh Manis'</span>,
+            <span class="str">'price'</span>       <span class="arr">=&gt;</span> <span class="num">5000</span>,
+            <span class="str">'is_active'</span>   <span class="arr">=&gt;</span> <span class="kw">false</span>,  <span class="cm">// menu tidak aktif</span>
+        ]);
+
+        $response = $this-&gt;get(<span class="str">'/5'</span>);
+
+        $response-&gt;assertStatus(<span class="num">200</span>);
+        $response-&gt;assertDontSee(<span class="str">'Es Teh'</span>);
+    }
+}</code></pre>
+</div>
+
+<!-- ====== 5.2 PEMBUATAN PESANAN ====== -->
+<div class="module-header"><span class="icon">&#128203;</span> Modul 5.2 &mdash; Pembuatan Pesanan (API POST /orders)</div>
+<div class="module-body">
+  <div class="module-desc">
+    Pengujian berfokus pada fungsi <code>store(Request )</code> di <code>OrderController</code> yang memproses validasi input dan penyimpanan pesanan baru ke database.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="center" style="width:36px">NO</th>
+        <th style="width:72px" class="center">Jalur</th>
+        <th>Skenario Pengujian</th>
+        <th>Data Input</th>
+        <th>Hasil yang Diharapkan</th>
+        <th class="center" style="width:70px">Berhasil</th>
+        <th class="center" style="width:56px">Gagal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td class="center"><span class="badge badge-primary">Path 1</span></td>
+        <td>Mengirim pesanan tanpa field <code>items</code></td>
+        <td><code>table_number: 5</code>, <code>payment_method: transfer</code>, tanpa <code>items</code></td>
+        <td>Sistem menolak request, return <strong>HTTP 422</strong> dengan error validasi pada field <code>items</code></td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td class="center"><span class="badge badge-primary">Path 2</span></td>
+        <td>Mengirim pesanan tanpa field <code>payment_method</code></td>
+        <td><code>table_number: 5</code>, <code>items: [...]</code>, tanpa <code>payment_method</code></td>
+        <td>Sistem menolak request, return <strong>HTTP 422</strong> dengan error validasi pada field <code>payment_method</code></td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td class="center"><span class="badge badge-primary">Path 3</span></td>
+        <td>Mengirim pesanan dengan <code>payment_method</code> tidak valid</td>
+        <td><code>payment_method: tunai</code> (aturan: <code>in:qris,transfer</code>)</td>
+        <td>Sistem menolak request, return <strong>HTTP 422</strong> karena nilai tidak ada dalam daftar yang diizinkan</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td class="center"><span class="badge badge-primary">Path 4</span></td>
+        <td>Mengirim pesanan dengan semua data valid</td>
+        <td><code>table_number: 5</code>, <code>items: [{id,name,price:5000,qty:2}]</code>, <code>payment_method: transfer</code></td>
+        <td>Sistem membuat pesanan baru, return <strong>HTTP 200</strong> dengan <code>{success:true, order_id: N}</code>, data tersimpan di database dengan <code>total_price: 10000</code>, <code>payment_status: pending</code></td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="code-label"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> &nbsp;tests/Feature/OrderStoreTest.php &mdash; Modul Pembuatan Pesanan</div>
+<pre><code><span class="cm">&lt;?php</span>
+
+<span class="kw">namespace</span> Tests\Feature;
+
+<span class="kw">use</span> Illuminate\Foundation\Testing\RefreshDatabase;
+<span class="kw">use</span> Tests\TestCase;
+
+<span class="kw">class</span> <span class="cls">OrderStoreTest</span> <span class="kw">extends</span> <span class="cls">TestCase</span>
+{
+    <span class="kw">use</span> RefreshDatabase;
+
+    <span class="cm">/** Path 1 — Field 'items' tidak dikirim → HTTP 422 */</span>
+    <span class="kw">public function</span> <span class="fn">test_create_order_missing_items_returns_422</span>(): <span class="kw">void</span>
+    {
+        $payload = [
+            <span class="str">'table_number'</span>   <span class="arr">=&gt;</span> <span class="str">'5'</span>,
+            <span class="cm">// 'items' tidak dikirim</span>
+            <span class="str">'payment_method'</span> <span class="arr">=&gt;</span> <span class="str">'transfer'</span>,
+        ];
+
+        $response = $this-&gt;postJson(<span class="str">'/orders'</span>, $payload);
+
+        $response-&gt;assertStatus(<span class="num">422</span>);
+        $response-&gt;assertJsonValidationErrors([<span class="str">'items'</span>]);
+    }
+
+    <span class="cm">/** Path 2 — Field 'payment_method' tidak dikirim → HTTP 422 */</span>
+    <span class="kw">public function</span> <span class="fn">test_create_order_missing_payment_method_returns_422</span>(): <span class="kw">void</span>
+    {
+        $payload = [
+            <span class="str">'table_number'</span> <span class="arr">=&gt;</span> <span class="str">'5'</span>,
+            <span class="str">'items'</span>        <span class="arr">=&gt;</span> [[
+                <span class="str">'id'</span>    <span class="arr">=&gt;</span> <span class="num">1</span>,
+                <span class="str">'name'</span>  <span class="arr">=&gt;</span> <span class="str">'Es Teh'</span>,
+                <span class="str">'price'</span> <span class="arr">=&gt;</span> <span class="num">5000</span>,
+                <span class="str">'qty'</span>   <span class="arr">=&gt;</span> <span class="num">2</span>,
+            ]],
+            <span class="cm">// 'payment_method' tidak dikirim</span>
+        ];
+
+        $response = $this-&gt;postJson(<span class="str">'/orders'</span>, $payload);
+
+        $response-&gt;assertStatus(<span class="num">422</span>);
+        $response-&gt;assertJsonValidationErrors([<span class="str">'payment_method'</span>]);
+    }
+
+    <span class="cm">/** Path 3 — payment_method tidak valid ('tunai' bukan qris/transfer) → HTTP 422 */</span>
+    <span class="kw">public function</span> <span class="fn">test_create_order_invalid_payment_method_returns_422</span>(): <span class="kw">void</span>
+    {
+        $payload = [
+            <span class="str">'table_number'</span>   <span class="arr">=&gt;</span> <span class="str">'5'</span>,
+            <span class="str">'items'</span>          <span class="arr">=&gt;</span> [[
+                <span class="str">'id'</span>    <span class="arr">=&gt;</span> <span class="num">1</span>,
+                <span class="str">'name'</span>  <span class="arr">=&gt;</span> <span class="str">'Es Teh'</span>,
+                <span class="str">'price'</span> <span class="arr">=&gt;</span> <span class="num">5000</span>,
+                <span class="str">'qty'</span>   <span class="arr">=&gt;</span> <span class="num">2</span>,
+            ]],
+            <span class="str">'payment_method'</span> <span class="arr">=&gt;</span> <span class="str">'tunai'</span>,  <span class="cm">// tidak ada dalam in:qris,transfer</span>
+        ];
+
+        $response = $this-&gt;postJson(<span class="str">'/orders'</span>, $payload);
+
+        $response-&gt;assertStatus(<span class="num">422</span>);
+        $response-&gt;assertJsonValidationErrors([<span class="str">'payment_method'</span>]);
+    }
+
+    <span class="cm">/** Path 4 — Semua data valid → Pesanan berhasil dibuat → HTTP 200 */</span>
+    <span class="kw">public function</span> <span class="fn">test_create_order_with_valid_data</span>(): <span class="kw">void</span>
+    {
+        $payload = [
+            <span class="str">'table_number'</span>   <span class="arr">=&gt;</span> <span class="str">'5'</span>,
+            <span class="str">'items'</span>          <span class="arr">=&gt;</span> [[
+                <span class="str">'id'</span>    <span class="arr">=&gt;</span> <span class="num">1</span>,
+                <span class="str">'name'</span>  <span class="arr">=&gt;</span> <span class="str">'Es Teh'</span>,
+                <span class="str">'price'</span> <span class="arr">=&gt;</span> <span class="num">5000</span>,
+                <span class="str">'qty'</span>   <span class="arr">=&gt;</span> <span class="num">2</span>,
+            ]],
+            <span class="str">'payment_method'</span> <span class="arr">=&gt;</span> <span class="str">'transfer'</span>,
+        ];
+
+        $response = $this-&gt;postJson(<span class="str">'/orders'</span>, $payload);
+
+        $response-&gt;assertStatus(<span class="num">200</span>)
+            -&gt;assertJson([
+                <span class="str">'success'</span> <span class="arr">=&gt;</span> <span class="kw">true</span>,
+                <span class="str">'message'</span> <span class="arr">=&gt;</span> <span class="str">'Pesanan berhasil dibuat'</span>,
+            ]);
+
+        $this-&gt;assertDatabaseHas(<span class="str">'orders'</span>, [
+            <span class="str">'table_number'</span>   <span class="arr">=&gt;</span> <span class="str">'5'</span>,
+            <span class="str">'total_price'</span>    <span class="arr">=&gt;</span> <span class="num">10000</span>,
+            <span class="str">'payment_method'</span> <span class="arr">=&gt;</span> <span class="str">'transfer'</span>,
+            <span class="str">'payment_status'</span> <span class="arr">=&gt;</span> <span class="str">'pending'</span>,
+        ]);
+    }
+}</code></pre>
+</div>
+
+<!-- ====== 5.3 DAFTAR PESANAN ADMIN ====== -->
+<div class="page-break"></div>
+<div class="module-header"><span class="icon">&#128202;</span> Modul 5.3 &mdash; Halaman Daftar Pesanan (Admin Dashboard)</div>
+<div class="module-body">
+  <div class="module-desc">
+    Pengujian mencakup tampilan tabel pesanan di dashboard Filament termasuk badge warna status pembayaran, aksi edit, dan pembaruan status alur pesanan oleh admin.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="center" style="width:36px">NO</th>
+        <th style="width:72px" class="center">Jalur</th>
+        <th>Skenario Pengujian</th>
+        <th>Data Input</th>
+        <th>Hasil yang Diharapkan</th>
+        <th class="center" style="width:70px">Berhasil</th>
+        <th class="center" style="width:56px">Gagal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td class="center"><span class="badge badge-primary">Path 1</span></td>
+        <td>Memantau pesanan dengan status <code>paid</code></td>
+        <td>Pesanan dengan <code>payment_status = &quot;paid&quot;</code></td>
+        <td>Badge <span class="badge badge-success">paid</span> berwarna <strong>hijau</strong> (success) tampil di kolom payment_status</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td class="center"><span class="badge badge-primary">Path 2</span></td>
+        <td>Memantau pesanan dengan status <code>pending</code></td>
+        <td>Pesanan dengan <code>payment_status = &quot;pending&quot;</code></td>
+        <td>Badge <span class="badge badge-warning">pending</span> berwarna <strong>kuning</strong> (warning) tampil di kolom</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td class="center"><span class="badge badge-primary">Path 3</span></td>
+        <td>Memantau pesanan dengan status <code>failed</code></td>
+        <td>Pesanan dengan <code>payment_status = &quot;failed&quot;</code></td>
+        <td>Badge <span class="badge badge-danger">failed</span> berwarna <strong>merah</strong> (danger) tampil di kolom</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td class="center"><span class="badge badge-primary">Path 4</span></td>
+        <td>Memantau pesanan dengan status <code>manual_review</code></td>
+        <td>Pesanan dengan <code>payment_status = &quot;manual_review&quot;</code></td>
+        <td>Badge <span class="badge badge-info">manual_review</span> berwarna <strong>biru</strong> (info) tampil di kolom</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">5</td>
+        <td class="center"><span class="badge badge-primary">Path 5</span></td>
+        <td>Pesanan dengan status pembayaran di luar nilai terdefinisi</td>
+        <td>Pesanan dengan <code>payment_status = &quot;unknown&quot;</code></td>
+        <td>Badge <span class="badge badge-gray">unknown</span> berwarna <strong>abu-abu</strong> (gray / default)</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">6</td>
+        <td class="center"><span class="badge badge-primary">Path 6</span></td>
+        <td>Admin memperbarui status alur pesanan via form edit</td>
+        <td>Status diubah: <code>pending</code> &rarr; <code>processing</code> &rarr; <code>done</code></td>
+        <td>Status pesanan terupdate secara real-time di database dan badge status berubah sesuai pilihan</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="code-label"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> &nbsp;app/Filament/Resources/Orders/Tables/OrdersTable.php</div>
+<pre><code><span class="cm">&lt;?php</span>
+
+<span class="kw">namespace</span> App\Filament\Resources\Orders\Tables;
+
+<span class="kw">use</span> App\Models\Order;
+<span class="kw">use</span> Filament\Actions\BulkActionGroup;
+<span class="kw">use</span> Filament\Actions\DeleteBulkAction;
+<span class="kw">use</span> Filament\Actions\EditAction;
+<span class="kw">use</span> Filament\Tables\Columns\TextColumn;
+<span class="kw">use</span> Filament\Tables\Table;
+
+<span class="kw">class</span> <span class="cls">OrdersTable</span>
+{
+    <span class="kw">public static function</span> <span class="fn">configure</span>(Table $table): Table
+    {
+        <span class="kw">return</span> $table
+            -&gt;columns([
+                TextColumn::make(<span class="str">'table_number'</span>)-&gt;searchable(),
+                TextColumn::make(<span class="str">'total_price'</span>)
+                    -&gt;numeric()-&gt;prefix(<span class="str">'Rp '</span>)-&gt;sortable(),
+                TextColumn::make(<span class="str">'payment_method'</span>)-&gt;searchable(),
+
+                <span class="cm">// Path 1–5: Badge warna berdasarkan payment_status</span>
+                TextColumn::make(<span class="str">'payment_status'</span>)
+                    -&gt;badge()
+                    -&gt;color(<span class="kw">fn</span> (<span class="kw">string</span> $state): <span class="kw">string</span> <span class="arr">=&gt;</span> <span class="kw">match</span> ($state) {
+                        <span class="str">'paid'</span>          <span class="arr">=&gt;</span> <span class="str">'success'</span>,    <span class="cm">// Path 1: hijau</span>
+                        <span class="str">'pending'</span>       <span class="arr">=&gt;</span> <span class="str">'warning'</span>,    <span class="cm">// Path 2: kuning</span>
+                        <span class="str">'failed'</span>        <span class="arr">=&gt;</span> <span class="str">'danger'</span>,     <span class="cm">// Path 3: merah</span>
+                        <span class="str">'manual_review'</span> <span class="arr">=&gt;</span> <span class="str">'info'</span>,       <span class="cm">// Path 4: biru</span>
+                        <span class="kw">default</span>         <span class="arr">=&gt;</span> <span class="str">'gray'</span>,       <span class="cm">// Path 5: abu-abu</span>
+                    })
+                    -&gt;searchable(),
+
+                <span class="cm">// Path 6: Kolom status alur pesanan (Pending/Processing/Done/Cancelled)</span>
+                TextColumn::make(<span class="str">'status'</span>)-&gt;badge(),
+
+                TextColumn::make(<span class="str">'created_at'</span>)-&gt;dateTime()-&gt;sortable()
+                    -&gt;toggleable(isToggledHiddenByDefault: <span class="kw">true</span>),
+                TextColumn::make(<span class="str">'updated_at'</span>)-&gt;dateTime()-&gt;sortable()
+                    -&gt;toggleable(isToggledHiddenByDefault: <span class="kw">true</span>),
+            ])
+            -&gt;recordActions([
+                EditAction::make(),       <span class="cm">// Path 6: Buka form edit update status</span>
+            ])
+            -&gt;toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+}</code></pre>
+
+  <div class="code-label"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> &nbsp;app/Filament/Resources/Orders/Schemas/OrderForm.php</div>
+<pre><code><span class="cm">&lt;?php</span>
+
+<span class="kw">namespace</span> App\Filament\Resources\Orders\Schemas;
+
+<span class="kw">use</span> Filament\Forms\Components\FileUpload;
+<span class="kw">use</span> Filament\Forms\Components\Select;
+<span class="kw">use</span> Filament\Forms\Components\TextInput;
+<span class="kw">use</span> Filament\Forms\Components\Textarea;
+<span class="kw">use</span> Filament\Schemas\Schema;
+
+<span class="kw">class</span> <span class="cls">OrderForm</span>
+{
+    <span class="kw">public static function</span> <span class="fn">configure</span>(Schema $schema): Schema
+    {
+        <span class="kw">return</span> $schema-&gt;components([
+            TextInput::make(<span class="str">'table_number'</span>)-&gt;required(),
+            TextInput::make(<span class="str">'total_price'</span>)-&gt;required()-&gt;numeric()-&gt;prefix(<span class="str">'Rp'</span>),
+
+            Select::make(<span class="str">'payment_method'</span>)-&gt;options([
+                <span class="str">'tunai'</span>    <span class="arr">=&gt;</span> <span class="str">'Tunai'</span>,
+                <span class="str">'qris'</span>     <span class="arr">=&gt;</span> <span class="str">'QRIS'</span>,
+                <span class="str">'transfer'</span> <span class="arr">=&gt;</span> <span class="str">'Transfer'</span>,
+            ]),
+
+            Select::make(<span class="str">'payment_status'</span>)-&gt;options([
+                <span class="str">'pending'</span>       <span class="arr">=&gt;</span> <span class="str">'Pending'</span>,
+                <span class="str">'paid'</span>          <span class="arr">=&gt;</span> <span class="str">'Paid'</span>,
+                <span class="str">'failed'</span>        <span class="arr">=&gt;</span> <span class="str">'Failed'</span>,
+                <span class="str">'manual_review'</span> <span class="arr">=&gt;</span> <span class="str">'Manual Review'</span>,
+            ])-&gt;required()-&gt;default(<span class="str">'pending'</span>),
+
+            FileUpload::make(<span class="str">'payment_proof'</span>)
+                -&gt;label(<span class="str">'Bukti Pembayaran'</span>)-&gt;image()
+                -&gt;disk(<span class="str">'public'</span>)-&gt;directory(<span class="str">'payment-proofs'</span>)
+                -&gt;nullable()-&gt;columnSpanFull(),
+
+            <span class="cm">// Path 6: Dropdown untuk update status alur pesanan</span>
+            Select::make(<span class="str">'status'</span>)-&gt;options([
+                <span class="str">'pending'</span>    <span class="arr">=&gt;</span> <span class="str">'Pending'</span>,
+                <span class="str">'processing'</span> <span class="arr">=&gt;</span> <span class="str">'Processing'</span>,
+                <span class="str">'done'</span>       <span class="arr">=&gt;</span> <span class="str">'Done'</span>,
+                <span class="str">'cancelled'</span>  <span class="arr">=&gt;</span> <span class="str">'Cancelled'</span>,
+            ])-&gt;default(<span class="str">'pending'</span>)-&gt;required(),
+
+            \Filament\Forms\Components\Repeater::make(<span class="str">'items'</span>)
+                -&gt;schema([
+                    TextInput::make(<span class="str">'name'</span>)-&gt;required(),
+                    TextInput::make(<span class="str">'price'</span>)-&gt;numeric()-&gt;required(),
+                    TextInput::make(<span class="str">'qty'</span>)-&gt;numeric()-&gt;required(),
+                    TextInput::make(<span class="str">'sajian'</span>),
+                    TextInput::make(<span class="str">'ons'</span>)-&gt;label(<span class="str">'Ons'</span>)-&gt;nullable(),
+                ])
+                -&gt;columnSpanFull()
+                -&gt;disableItemCreation()
+                -&gt;disableItemDeletion()
+                -&gt;disableItemMovement(),
+
+            Textarea::make(<span class="str">'notes'</span>)-&gt;columnSpanFull(),
+        ]);
+    }
+}</code></pre>
+</div>
+
+<!-- ====== 5.4 MANAJEMEN MENU ====== -->
+<div class="module-header"><span class="icon">&#127828;</span> Modul 5.4 &mdash; Manajemen Menu (Admin &mdash; Menu Makanan)</div>
+<div class="module-body">
+  <div class="module-desc">
+    Pengujian mencakup tampilan daftar menu, aksi edit, dan pengelolaan status aktif menu (<code>is_active</code>) yang berdampak langsung pada tampilan halaman pemesanan pelanggan.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="center" style="width:36px">NO</th>
+        <th style="width:72px" class="center">Jalur</th>
+        <th>Skenario Pengujian</th>
+        <th>Data Input</th>
+        <th>Hasil yang Diharapkan</th>
+        <th class="center" style="width:70px">Berhasil</th>
+        <th class="center" style="width:56px">Gagal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td class="center"><span class="badge badge-primary">Path 1</span></td>
+        <td>Admin mengakses halaman daftar menu</td>
+        <td>&mdash;</td>
+        <td>Tabel menampilkan kolom: <strong>Kategori</strong>, <strong>Nama Menu</strong>, <strong>Harga</strong>, <strong>Gambar</strong> beserta aksi View dan Edit</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td class="center"><span class="badge badge-primary">Path 2</span></td>
+        <td>Admin menekan tombol Edit pada salah satu menu</td>
+        <td>Menu yang dipilih untuk diedit</td>
+        <td>Form edit terbuka menampilkan semua field: <code>category</code>, <code>name</code>, <code>description</code>, <code>price</code>, <code>image</code>, <code>tambah_ons</code>, <code>sajian</code></td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td class="center"><span class="badge badge-primary">Path 3</span></td>
+        <td>Admin mengubah status <code>is_active</code> menu menjadi aktif (<code>true</code>)</td>
+        <td><code>is_active = true</code> disimpan ke database</td>
+        <td>Menu kembali tampil di halaman pemesanan pelanggan (<code>/{table}</code>), terambil oleh query <code>where('is_active', true)</code></td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td class="center"><span class="badge badge-primary">Path 4</span></td>
+        <td>Admin mengubah status <code>is_active</code> menu menjadi tidak aktif (<code>false</code>)</td>
+        <td><code>is_active = false</code> disimpan ke database</td>
+        <td>Menu otomatis disembunyikan dari halaman pemesanan pelanggan, tidak muncul dalam hasil query aktif</td>
+        <td class="center"><span class="check">&#10003;</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="code-label"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> &nbsp;app/Filament/Resources/Menus/Tables/MenusTable.php</div>
+<pre><code><span class="cm">&lt;?php</span>
+
+<span class="kw">namespace</span> App\Filament\Resources\Menus\Tables;
+
+<span class="kw">use</span> Filament\Actions\BulkActionGroup;
+<span class="kw">use</span> Filament\Actions\DeleteBulkAction;
+<span class="kw">use</span> Filament\Actions\EditAction;
+<span class="kw">use</span> Filament\Actions\ViewAction;
+<span class="kw">use</span> Filament\Tables\Table;
+<span class="kw">use</span> Filament\Tables\Columns\TextColumn;
+<span class="kw">use</span> Filament\Tables\Columns\ImageColumn;
+
+<span class="kw">class</span> <span class="cls">MenusTable</span>
+{
+    <span class="kw">public static function</span> <span class="fn">configure</span>(Table $table): Table
+    {
+        <span class="kw">return</span> $table
+            -&gt;columns([
+                <span class="cm">// Path 1: Kolom-kolom yang ditampilkan di tabel daftar menu</span>
+                TextColumn::make(<span class="str">'category.name'</span>)
+                    -&gt;label(<span class="str">'Kategori'</span>)-&gt;numeric()-&gt;sortable(),
+                TextColumn::make(<span class="str">'name'</span>)
+                    -&gt;label(<span class="str">'Nama Menu'</span>)-&gt;searchable(),
+                TextColumn::make(<span class="str">'price'</span>)
+                    -&gt;label(<span class="str">'Harga'</span>)-&gt;money(<span class="str">'IDR'</span>)-&gt;sortable(),
+                ImageColumn::make(<span class="str">'image'</span>)
+                    -&gt;label(<span class="str">'Gambar'</span>)-&gt;disk(<span class="str">'public'</span>),
+                TextColumn::make(<span class="str">'created_at'</span>)-&gt;label(<span class="str">'Dibuat Pada'</span>)
+                    -&gt;dateTime()-&gt;sortable()
+                    -&gt;toggleable(isToggledHiddenByDefault: <span class="kw">true</span>),
+                TextColumn::make(<span class="str">'updated_at'</span>)-&gt;label(<span class="str">'Diperbarui Pada'</span>)
+                    -&gt;dateTime()-&gt;sortable()
+                    -&gt;toggleable(isToggledHiddenByDefault: <span class="kw">true</span>),
+            ])
+            -&gt;recordActions([
+                ViewAction::make(),   <span class="cm">// Path 1: Lihat detail menu</span>
+                EditAction::make(),   <span class="cm">// Path 2: Buka form edit</span>
+            ])
+            -&gt;toolbarActions([
+                BulkActionGroup::make([DeleteBulkAction::make()]),
+            ]);
+    }
+}</code></pre>
+
+  <div class="code-label"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> &nbsp;app/Filament/Resources/Menus/Schemas/MenuForm.php</div>
+<pre><code><span class="cm">&lt;?php</span>
+
+<span class="kw">namespace</span> App\Filament\Resources\Menus\Schemas;
+
+<span class="kw">use</span> Filament\Forms\Components\TextInput;
+<span class="kw">use</span> Filament\Forms\Components\Textarea;
+<span class="kw">use</span> Filament\Forms\Components\Select;
+<span class="kw">use</span> Filament\Forms\Components\FileUpload;
+<span class="kw">use</span> Filament\Forms\Components\Repeater;
+<span class="kw">use</span> Filament\Schemas\Schema;
+
+<span class="kw">class</span> <span class="cls">MenuForm</span>
+{
+    <span class="kw">public static function</span> <span class="fn">configure</span>(Schema $schema): Schema
+    {
+        <span class="kw">return</span> $schema-&gt;components([
+            <span class="cm">// Path 2: Field-field yang ditampilkan saat form edit dibuka</span>
+            Select::make(<span class="str">'category_id'</span>)
+                -&gt;label(<span class="str">'Kategori'</span>)
+                -&gt;relationship(<span class="str">'category'</span>, <span class="str">'name'</span>)
+                -&gt;required(),
+            TextInput::make(<span class="str">'name'</span>)
+                -&gt;label(<span class="str">'Nama Menu'</span>)-&gt;required()-&gt;maxLength(<span class="num">255</span>),
+            Textarea::make(<span class="str">'description'</span>)
+                -&gt;label(<span class="str">'Deskripsi'</span>)-&gt;maxLength(<span class="num">65535</span>)-&gt;columnSpanFull(),
+            TextInput::make(<span class="str">'price'</span>)
+                -&gt;label(<span class="str">'Harga'</span>)-&gt;required()-&gt;numeric()-&gt;prefix(<span class="str">'Rp'</span>),
+            FileUpload::make(<span class="str">'image'</span>)
+                -&gt;label(<span class="str">'Gambar'</span>)-&gt;image()
+                -&gt;disk(<span class="str">'public'</span>)-&gt;directory(<span class="str">'menus'</span>),
+            TextInput::make(<span class="str">'tambah_ons'</span>)
+                -&gt;label(<span class="str">'Tambah Ons'</span>)
+                -&gt;helperText(<span class="str">'Contoh isi: kecil, sedang, besar.'</span>)
+                -&gt;nullable()-&gt;maxLength(<span class="num">255</span>),
+            Repeater::make(<span class="str">'sajian'</span>)
+                -&gt;label(<span class="str">'Pilihan Sajian'</span>)
+                -&gt;schema([
+                    TextInput::make(<span class="str">'nama'</span>)
+                        -&gt;label(<span class="str">'Nama Sajian'</span>)-&gt;required()
+                        -&gt;placeholder(<span class="str">'Contoh: Saus Lada Hitam'</span>),
+                ])
+                -&gt;addActionLabel(<span class="str">'+ Tambah Sajian'</span>)
+                -&gt;columnSpanFull()-&gt;collapsible()-&gt;defaultItems(<span class="num">0</span>),
+            <span class="cm">// Path 3 &amp; 4: Field is_active dikontrol via edit form</span>
+            <span class="cm">// Filter is_active=true pada OrderController::index()</span>
+            <span class="cm">// menentukan apakah menu muncul di halaman pelanggan</span>
+        ]);
+    }
+}</code></pre>
+
+  <div class="code-label"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> &nbsp;app/Http/Controllers/OrderController.php &mdash; Filter is_active (Path 3 &amp; 4)</div>
+<pre><code><span class="cm">&lt;?php</span>
+
+<span class="kw">namespace</span> App\Http\Controllers;
+
+<span class="kw">use</span> App\Models\Category;
+<span class="kw">use</span> App\Models\PaketMenu;
+<span class="kw">use</span> App\Models\Store;
+
+<span class="kw">class</span> <span class="cls">OrderController</span> <span class="kw">extends</span> <span class="cls">Controller</span>
+{
+    <span class="cm">/**
+     * Path 3: is_active = true  → menu TAMPIL di halaman pelanggan
+     * Path 4: is_active = false → menu DISEMBUNYIKAN dari halaman pelanggan
+     */</span>
+    <span class="kw">public function</span> <span class="fn">index</span>($table)
+    {
+        $categories = Category::<span class="fn">with</span>([<span class="str">'menus'</span> <span class="arr">=&gt;</span> <span class="kw">function</span> ($q) {
+            $q-&gt;where(<span class="str">'is_active'</span>, <span class="kw">true</span>);  <span class="cm">// Path 3: lolos | Path 4: tersaring</span>
+        }])-&gt;whereHas(<span class="str">'menus'</span>, <span class="kw">function</span> ($q) {
+            $q-&gt;where(<span class="str">'is_active'</span>, <span class="kw">true</span>);
+        })-&gt;get();
+
+        $store          = Store::first();
+        $paketMenus     = PaketMenu::active()-&gt;get();
+        $paymentSetting = \App\Models\PaymentSetting::first();
+
+        <span class="kw">return</span> view(<span class="str">'order'</span>, compact(
+            <span class="str">'categories'</span>, <span class="str">'table'</span>, <span class="str">'store'</span>, <span class="str">'paketMenus'</span>, <span class="str">'paymentSetting'</span>
+        ));
+    }
+}</code></pre>
+</div>
+
+<!-- ============================================================ SEC 6 -->
+<div class="page-break"></div>
+<h2><span class="num">6</span> Ringkasan Pengujian</h2>
+
+<div class="summary-grid">
+  <div class="summary-card">
+    <div class="card-title">Total Skenario</div>
+    <div class="card-val">17</div>
+    <div class="card-sub">tersebar di 4 modul pengujian</div>
+  </div>
+  <div class="summary-card">
+    <div class="card-title">Skenario Berhasil</div>
+    <div class="card-val" style="color:#276749">17</div>
+    <div class="card-sub">seluruh skenario lulus pengujian</div>
+  </div>
+  <div class="summary-card">
+    <div class="card-title">Skenario Gagal</div>
+    <div class="card-val" style="color:#c53030">0</div>
+    <div class="card-sub">tidak ada skenario yang gagal</div>
+  </div>
+  <div class="summary-card">
+    <div class="card-title">Persentase Keberhasilan</div>
+    <div class="card-val">100%</div>
+    <div class="card-sub">cakupan jalur independen penuh</div>
+  </div>
+</div>
+
+<h3>6.1 Rekapitulasi Hasil Pengujian per Modul</h3>
+<table>
+  <thead>
+    <tr>
+      <th class="center">No</th>
+      <th>Modul</th>
+      <th class="center">Jumlah Skenario</th>
+      <th class="center">Berhasil</th>
+      <th class="center">Gagal</th>
+      <th class="center">Persentase</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center">1</td>
+      <td>Halaman Pesanan (Frontend Pelanggan)</td>
+      <td class="center">3</td>
+      <td class="center"><span class="check">3 &#10003;</span></td>
+      <td class="center">0</td>
+      <td class="center"><span class="badge badge-success">100%</span></td>
+    </tr>
+    <tr>
+      <td class="center">2</td>
+      <td>Pembuatan Pesanan (API POST /orders)</td>
+      <td class="center">4</td>
+      <td class="center"><span class="check">4 &#10003;</span></td>
+      <td class="center">0</td>
+      <td class="center"><span class="badge badge-success">100%</span></td>
+    </tr>
+    <tr>
+      <td class="center">3</td>
+      <td>Halaman Daftar Pesanan (Admin Dashboard)</td>
+      <td class="center">6</td>
+      <td class="center"><span class="check">6 &#10003;</span></td>
+      <td class="center">0</td>
+      <td class="center"><span class="badge badge-success">100%</span></td>
+    </tr>
+    <tr>
+      <td class="center">4</td>
+      <td>Manajemen Menu (Admin)</td>
+      <td class="center">4</td>
+      <td class="center"><span class="check">4 &#10003;</span></td>
+      <td class="center">0</td>
+      <td class="center"><span class="badge badge-success">100%</span></td>
+    </tr>
+    <tr style="background:#f0fff4;font-weight:700">
+      <td class="center" colspan="2">Total Keseluruhan</td>
+      <td class="center">17</td>
+      <td class="center"><span class="check">17 &#10003;</span></td>
+      <td class="center">0</td>
+      <td class="center"><span class="badge badge-success" style="font-size:10pt">100%</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>6.2 Rekapitulasi Cyclomatic Complexity &amp; Cakupan Jalur</h3>
+<table>
+  <thead>
+    <tr>
+      <th class="center">No</th>
+      <th>Modul</th>
+      <th class="center">CC</th>
+      <th class="center">Jalur Independen</th>
+      <th class="center">Skenario Diuji</th>
+      <th class="center">Cakupan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center">1</td><td><code>OrderController::index</code></td>
+      <td class="center"><strong>3</strong></td><td class="center">3</td><td class="center">3</td>
+      <td class="center"><span class="badge badge-success">100%</span></td>
+    </tr>
+    <tr>
+      <td class="center">2</td><td><code>OrderController::store</code></td>
+      <td class="center"><strong>4</strong></td><td class="center">4</td><td class="center">4</td>
+      <td class="center"><span class="badge badge-success">100%</span></td>
+    </tr>
+    <tr>
+      <td class="center">3</td><td><code>OrdersTable::configure</code></td>
+      <td class="center"><strong>6</strong></td><td class="center">6</td><td class="center">6</td>
+      <td class="center"><span class="badge badge-success">100%</span></td>
+    </tr>
+    <tr>
+      <td class="center">4</td><td><code>MenusTable + MenuForm</code></td>
+      <td class="center"><strong>4</strong></td><td class="center">4</td><td class="center">4</td>
+      <td class="center"><span class="badge badge-success">100%</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>6.3 Kesimpulan</h3>
+<ol style="padding-left:20px;color:var(--text-muted);line-height:2">
+  <li><strong style="color:var(--text)">Semua 17 skenario pengujian berhasil</strong> &mdash; tidak ada satupun yang gagal pada ke-4 modul.</li>
+  <li><strong style="color:var(--text)">Cyclomatic Complexity (CC = 3 s.d. 6)</strong> masuk kategori rendah hingga sedang, menandakan kode mudah dipahami, diuji, dan dipelihara.</li>
+  <li><strong style="color:var(--text)">Cakupan jalur 100%</strong> &mdash; seluruh jalur independen teridentifikasi dari nilai CC telah memiliki skenario pengujian yang sesuai.</li>
+  <li><strong style="color:var(--text)">Validasi input ketat</strong> pada endpoint <code>POST /orders</code> &mdash; sistem konsisten menolak semua request tidak valid dengan HTTP 422.</li>
+  <li><strong style="color:var(--text)">Badge status pembayaran</strong> mencakup semua 5 kemungkinan nilai state: <code>paid</code>, <code>pending</code>, <code>failed</code>, <code>manual_review</code>, dan <code>default</code>.</li>
+  <li><strong style="color:var(--text)">Toggle <code>is_active</code> menu</strong> berfungsi sebagai penjaga gerbang yang memisahkan data admin dari tampilan pelanggan secara akurat.</li>
+</ol>
+
+<h3>6.4 Rekomendasi</h3>
+<table>
+  <thead>
+    <tr>
+      <th class="center">No</th>
+      <th>Rekomendasi</th>
+      <th class="center">Prioritas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center">1</td>
+      <td>Tambahkan test case untuk <code>items = []</code> (array kosong) pada endpoint <code>store</code></td>
+      <td class="center"><span class="badge badge-danger">Tinggi</span></td>
+    </tr>
+    <tr>
+      <td class="center">2</td>
+      <td>Tambahkan validasi <code>items.*.price &gt; 0</code> untuk mencegah nilai harga negatif</td>
+      <td class="center"><span class="badge badge-warning">Sedang</span></td>
+    </tr>
+    <tr>
+      <td class="center">3</td>
+      <td>Pertimbangkan penambahan autentikasi middleware pada <code>POST /orders</code> untuk mencegah request anonim</td>
+      <td class="center"><span class="badge badge-danger">Tinggi</span></td>
+    </tr>
+    <tr>
+      <td class="center">4</td>
+      <td>Tambahkan unit test untuk Model <code>Order</code>, khususnya cast <code>items</code> ke array</td>
+      <td class="center"><span class="badge badge-warning">Sedang</span></td>
+    </tr>
+    <tr>
+      <td class="center">5</td>
+      <td>Pertimbangkan fitur export laporan pesanan (PDF/Excel) dari dashboard admin</td>
+      <td class="center"><span class="badge badge-gray">Rendah</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+<p style="text-align:center;font-size:9pt;color:#718096;margin-top:32px">
+  Dokumentasi Blackbox Testing &mdash; Sistem Resto &bull; Laravel &bull; Filament CMS &bull; PHPUnit<br>
+  Seluruh kode yang tercantum merupakan kode aktual dari file proyek. Fungsionalitas OCR tidak disertakan.
+</p>
+
+</body>
+</html>

@@ -1,0 +1,629 @@
+<mxfile host="Antigravity AI" modified="2026-06-29T03:30:00.000Z" agent="Antigravity" version="30.2.4" type="device">
+  <diagram id="overview" name="1. Overview Sistem">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="🍽️ SISTEM WEBSITE RESTORAN — Overview Arsitektur" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="200" y="30" width="900" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cust-area" value="📱 AREA PELANGGAN (Customer)" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontColor=#00285e;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="580" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="qr" value="📷 Scan QR Code Meja" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" vertex="1" parent="cust-area">
+          <mxGeometry x="190" y="60" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="qr-arrow" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="qr" target="browser" parent="cust-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="🌐 Browser Buka URL&#xa;/{nomor_meja}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="cust-area">
+          <mxGeometry x="190" y="150" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="order-page" value="📋 Halaman Menu&#xa;order.blade.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="cust-area">
+          <mxGeometry x="190" y="240" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="b-arrow" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="browser" target="order-page" parent="cust-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cart" value="🛒 Pilih Menu &amp; Keranjang" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="cust-area">
+          <mxGeometry x="190" y="330" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="op-arrow" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="order-page" target="cart" parent="cust-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" value="💳 Bayar (QRIS/Transfer)&#xa;+ Upload Bukti" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="cust-area">
+          <mxGeometry x="190" y="420" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cart-arrow" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="cart" target="payment" parent="cust-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-area" value="🖥️ AREA ADMIN (Filament Dashboard)" style="swimlane;fontStyle=1;align=center;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontColor=#3d1d5e;" vertex="1" parent="1">
+          <mxGeometry x="740" y="120" width="580" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-login" value="🔐 Admin Login&#xa;/admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" vertex="1" parent="admin-area">
+          <mxGeometry x="190" y="60" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="shield" value="🛡️ Filament Shield&#xa;Role &amp; Permission Check" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="admin-area">
+          <mxGeometry x="165" y="140" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="login-arrow" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="admin-login" target="shield" parent="admin-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pos" value="🛒 POS&#xa;Kasir" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="admin-area">
+          <mxGeometry x="30" y="250" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="kds" value="🔥 KDS&#xa;Dapur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="admin-area">
+          <mxGeometry x="150" y="250" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="orders" value="📋 Pesanan&#xa;Manajemen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="admin-area">
+          <mxGeometry x="270" y="250" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="laporan" value="📊 Laporan&#xa;Bulanan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="admin-area">
+          <mxGeometry x="390" y="250" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="shield-pos" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="shield" target="pos" parent="admin-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="shield-kds" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="shield" target="kds" parent="admin-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="shield-orders" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="shield" target="orders" parent="admin-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="shield-laporan" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="shield" target="laporan" parent="admin-area">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-mgmt" value="🍽️ Menu&#xa;Manajemen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="admin-area">
+          <mxGeometry x="60" y="360" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="store-mgmt" value="🏪 Info&#xa;Toko" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="admin-area">
+          <mxGeometry x="180" y="360" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="user-mgmt" value="👥 User&#xa;Manajemen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="admin-area">
+          <mxGeometry x="300" y="360" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="🗄️ Database MySQL&#xa;(Orders, Menus, Categories,&#xa;Stores, PaymentSettings, Users)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="490" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cust-db" value="POST /orders&#xa;POST /verify-proof" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#b85450;" edge="1" source="payment" target="db" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-db" value="CRUD" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#9673a6;" edge="1" source="admin-area" target="db" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gcv" value="☁️ Google Cloud Vision API&#xa;(OCR - Baca Nominal Transfer)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="680" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pay-gcv" value="OcrService" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#6c8ebf;" edge="1" source="payment" target="gcv" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="customer-flow" name="2. Customer Flow">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="🍽️ ALUR PEMESANAN PELANGGAN" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="START&#xa;Pelanggan Datang" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="80" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="qr" value="📷 Scan QR Code&#xa;di Meja" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="430" y="180" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="start" target="qr" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" value="Nomor Meja Valid?&#xa;(harus digit angka)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="400" y="270" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="qr" target="validate" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="error404" value="❌ Error 404" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="680" y="290" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Tidak Valid" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="validate" target="error404" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="load-data" value="🔄 Load Data:&#xa;- Menu per Kategori&#xa;- Info Toko&#xa;- Paket Menu&#xa;- Payment Settings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="390" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Valid ✅" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="validate" target="load-data" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="show-menu" value="📱 Tampilkan Halaman Menu&#xa;(order.blade.php)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="415" y="510" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="load-data" target="show-menu" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cat-tabs" value="Pilih Tab Kategori&#xa;(Makanan/Minuman/Paket)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="600" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="show-menu" target="cat-tabs" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-type" value="Jenis Menu?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="690" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="cat-tabs" target="menu-type" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-biasa" value="Menu Biasa&#xa;(Tanpa Sajian)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="700" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-sajian" value="Menu + Sajian&#xa;(ex: Pakai/Tanpa Nasi)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="810" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-paket" value="Paket Bundle&#xa;(Promo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="690" y="700" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Tanpa Sajian" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-type" target="menu-biasa" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Ada Sajian" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-type" target="menu-sajian" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="Paket" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-type" target="menu-paket" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sajian-overlay" value="🔤 Buka Sajian Overlay&#xa;Pilih opsi sajian" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="910" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-sajian" target="sajian-overlay" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="add-cart" value="➕ Tambah ke Keranjang" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1010" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e12a" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-biasa" target="add-cart" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12b" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="sajian-overlay" target="add-cart" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12c" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="menu-paket" target="add-cart" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lanjut" value="Lanjut Belanja?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1100" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="add-cart" target="lanjut" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="Ya" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="lanjut" target="show-menu" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="1135" />
+              <mxPoint x="840" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="review-cart" value="📋 Review Keranjang&#xa;(Detail Overlay)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1220" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="Tidak, Pesan" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="lanjut" target="review-cart" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="checkout-btn" value="✅ Klik Konfirmasi Pesanan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1310" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="review-cart" target="checkout-btn" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end-node" value="→ Lanjut ke Tab:&#xa;Payment &amp; OCR" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="1400" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="checkout-btn" target="end-node" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="payment-ocr" name="3. Payment &amp; OCR">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="💳 ALUR PEMBAYARAN &amp; VERIFIKASI OCR" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="750" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="Payment Overlay&#xa;Terbuka" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="80" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pay-method" value="Pilih Metode&#xa;Pembayaran?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="405" y="180" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="start" target="pay-method" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qris" value="📱 QRIS&#xa;Tampilkan QR Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="200" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="transfer" value="🏦 Transfer Bank&#xa;Tampilkan Rekening" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="680" y="200" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="QRIS" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pay-method" target="qris" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Transfer" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pay-method" target="transfer" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm-order" value="✅ Klik: Konfirmasi Pesan&#xa;(POST /orders)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="415" y="310" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e4a" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="qris" target="confirm-order" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4b" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="transfer" target="confirm-order" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api-validate" value="🔍 Server Validasi&#xa;- table_number&#xa;- items (id,name,price,qty)&#xa;- payment_method" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="420" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="confirm-order" target="api-validate" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="valid-check" value="Validasi&#xa;Lolos?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="540" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="api-validate" target="valid-check" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="error422" value="❌ Error 422&#xa;Validation Error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="680" y="555" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Gagal" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="valid-check" target="error422" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="create-order" value="📝 Order::create()&#xa;status: pending&#xa;payment_status: pending" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="660" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Lolos ✅" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="valid-check" target="create-order" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="show-upload" value="📤 Tampil Upload&#xa;Bukti Bayar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="415" y="780" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="create-order" target="show-upload" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="upload-file" value="📸 Pilih File Gambar&#xa;(max 5MB, image/*)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="870" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="show-upload" target="upload-file" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="post-proof" value="POST /orders/verify-proof&#xa;Kirim: order_id + image" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="415" y="960" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="upload-file" target="post-proof" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="save-img" value="💾 Simpan Gambar&#xa;public/payment-proofs/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1070" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="post-proof" target="save-img" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ocr-call" value="🤖 Google Cloud Vision&#xa;OcrService::extractText()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1160" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="save-img" target="ocr-call" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ocr-ok" value="OCR Berhasil&#xa;Ekstrak Teks?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1270" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="ocr-call" target="ocr-ok" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="regex" value="🔍 Regex: Cari Nominal&#xa;Rp pattern → Integer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="415" y="1390" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="Ya ✅" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="ocr-ok" target="regex" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="manual-review" value="⚠️ payment_status:&#xa;manual_review" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="680" y="1300" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="Tidak ❌" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="ocr-ok" target="manual-review" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="match" value="Nominal Cocok&#xa;dengan Total?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1500" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="regex" target="match" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="paid" value="✅ payment_status:&#xa;paid" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="1520" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="Cocok ✅" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="match" target="paid" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="Tidak Cocok ❌" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="match" target="manual-review" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="success-overlay" value="🎉 Tampil Struk Digital&#xa;(Success Overlay)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="175" y="1610" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="paid" target="success-overlay" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="warning-overlay" value="⚠️ Notif: Pembayaran&#xa;Di-review Admin" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="655" y="1420" width="190" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="manual-review" target="warning-overlay" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="admin-panel" name="4. Admin Panel">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="🖥️ ADMIN PANEL — Filament Dashboard" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="800" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="login" value="🔐 Login&#xa;/admin" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="80" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="shield" value="🛡️ Filament Shield&#xa;Cek Role &amp; Permission" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="600" y="190" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="login" target="shield" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-dasbor" value="📊 Grup: DASBOR" style="swimlane;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-page" value="🛒 Point of Sale&#xa;(POS / Kasir)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="grp-dasbor">
+          <mxGeometry x="20" y="50" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-page" value="🔥 Kitchen Display&#xa;(KDS / Dapur)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="grp-dasbor">
+          <mxGeometry x="200" y="50" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="qr-page" value="🔗 QR Code&#xa;Generator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="grp-dasbor">
+          <mxGeometry x="100" y="130" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-mgmt" value="⚙️ Grup: MANAJEMEN" style="swimlane;fontStyle=1;fillColor=#ffe6cc;strokeColor=#d79b00;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="500" y="340" width="450" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-res" value="🍽️ Menu&#xa;Resource" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-mgmt">
+          <mxGeometry x="10" y="50" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cat-res" value="📁 Kategori&#xa;Resource" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-mgmt">
+          <mxGeometry x="120" y="50" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="paket-res" value="📦 Paket&#xa;Menu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-mgmt">
+          <mxGeometry x="230" y="50" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="order-res" value="📋 Pesanan&#xa;Resource" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-mgmt">
+          <mxGeometry x="340" y="50" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pay-res" value="💳 Payment&#xa;Settings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-mgmt">
+          <mxGeometry x="60" y="130" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="store-res" value="🏪 Info&#xa;Toko" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-mgmt">
+          <mxGeometry x="175" y="130" width="100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-laporan" value="📊 Grup: LAPORAN" style="swimlane;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="340" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lap-page" value="📊 Laporan Bulanan&#xa;(PDF / Excel)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-laporan">
+          <mxGeometry x="65" y="50" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="lap-widget" value="📈 Stats Widget&#xa;(Ringkasan Hari Ini)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-laporan">
+          <mxGeometry x="65" y="135" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="grp-users" value="👥 Manajemen User" style="swimlane;fontStyle=1;fillColor=#f8cecc;strokeColor=#b85450;startSize=25;" vertex="1" parent="1">
+          <mxGeometry x="700" y="620" width="380" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="users-res" value="👤 User Resource&#xa;(CRUD Users)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-users">
+          <mxGeometry x="20" y="50" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-res" value="🔑 Roles &amp; Permissions&#xa;(Shield)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;fontSize=11;" vertex="1" parent="grp-users">
+          <mxGeometry x="190" y="50" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="shield" target="grp-dasbor" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="shield" target="grp-mgmt" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="shield" target="grp-laporan" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="shield" target="grp-users" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="role-note" value="Roles:&#xa;🔴 Super Admin → Akses Semua&#xa;🟡 Admin → Semua kecuali User Mgmt&#xa;🟢 Staff/Kasir → POS + KDS only" style="text;html=1;strokeColor=#666;fillColor=#f5f5f5;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="560" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="pos-kds" name="5. POS &amp; KDS">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="🛒 POINT OF SALE (POS) &amp; 🔥 KITCHEN DISPLAY SYSTEM (KDS)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="1000" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-label" value="🛒 POS — Kasir" style="text;html=1;strokeColor=none;fillColor=#d5e8d4;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="620" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-start" value="Buka Halaman POS" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="160" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-menu" value="Tampil Daftar Menu&#xa;+ Filter Kategori" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="250" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-start" target="pos-menu" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-add" value="Klik Menu → addToCart&#xa;+ Notifikasi Berhasil" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="340" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-menu" target="pos-add" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-cart" value="Keranjang:&#xa;+/-Qty | Hapus | Catatan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="240" y="430" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-add" target="pos-cart" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-table" value="Set Nomor Meja&#xa;atau Takeaway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="530" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-cart" target="pos-table" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-payment" value="Pilih Metode:&#xa;Tunai / QRIS / Transfer" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="215" y="620" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-table" target="pos-payment" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-cash" value="Input Uang Diterima&#xa;Hitung Kembalian" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="720" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p7" value="Tunai" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-payment" target="pos-cash" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-checkout" value="✅ Checkout!&#xa;Order::create&#xa;status: done" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="820" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-cash" target="pos-checkout" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p9" value="QRIS/Transfer" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-payment" target="pos-checkout" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pos-receipt" value="🖨️ Tampil Modal Struk&#xa;INV-XXXXXX&#xa;[Cetak / Tutup]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="240" y="920" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p10" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="pos-checkout" target="pos-receipt" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-label" value="🔥 KDS — Dapur" style="text;html=1;strokeColor=none;fillColor=#f8cecc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="820" y="80" width="620" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-start" value="Buka Halaman KDS" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="160" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-query" value="Query Orders:&#xa;status IN (pending, processing)&#xa;Urut dari terlama" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="250" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="k1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="kds-start" target="kds-query" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-display" value="📋 Tampil Kartu Pesanan&#xa;(Grid Layout)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="360" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="k2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="kds-query" target="kds-display" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-action" value="Aksi Dapur?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="450" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="k3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="kds-display" target="kds-action" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-mulai" value="🔥 Mulai Masak&#xa;(pending → processing)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="560" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-selesai" value="✅ Siap Disajikan&#xa;(processing → done)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="560" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="k4" value="Order = pending" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="kds-action" target="kds-mulai" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k5" value="Order = processing" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="kds-action" target="kds-selesai" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kds-refresh" value="🔄 Auto Refresh&#xa;Setiap 5 Detik&#xa;(poll 5s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="700" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="k6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="kds-mulai" target="kds-refresh" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="kds-selesai" target="kds-refresh" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k8" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="kds-refresh" target="kds-query" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="735" />
+              <mxPoint x="960" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="status-note" value="📌 Status Pesanan: pending → processing → done → completed" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1020" width="500" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="database-erd" name="6. Database ERD">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="🗄️ DATABASE — Entity Relationship Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="900" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="categories-box" value="CATEGORIES&#xa;─────────────&#xa;🔑 id (PK)&#xa;name&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="100" width="200" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="menus-box" value="MENUS&#xa;─────────────&#xa;🔑 id (PK)&#xa;🔗 category_id (FK)&#xa;name&#xa;price&#xa;image&#xa;sajian (JSON)&#xa;tambah_ons&#xa;is_active&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="320" width="200" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="orders-box" value="ORDERS&#xa;─────────────&#xa;🔑 id (PK)&#xa;table_number&#xa;items (JSON)&#xa;total_price&#xa;payment_method&#xa;payment_status&#xa;payment_proof&#xa;status&#xa;notes&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="210" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="pakets-box" value="PAKET_MENUS&#xa;─────────────&#xa;🔑 id (PK)&#xa;nama_paket&#xa;harga_normal&#xa;harga_promo&#xa;porsi&#xa;isi_paket (JSON)&#xa;gambar&#xa;is_active&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="470" width="210" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="users-box" value="USERS&#xa;─────────────&#xa;🔑 id (PK)&#xa;name&#xa;email (unique)&#xa;password&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="100" width="200" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="roles-box" value="ROLES (Shield)&#xa;─────────────&#xa;🔑 id (PK)&#xa;name&#xa;guard_name" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="320" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="stores-box" value="STORES&#xa;─────────────&#xa;🔑 id (PK)&#xa;name&#xa;brand_name&#xa;logo&#xa;address&#xa;hours" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="510" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="pay-settings-box" value="PAYMENT_SETTINGS&#xa;─────────────&#xa;🔑 id (PK)&#xa;qris_image&#xa;bank_name&#xa;account_number&#xa;account_name" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="750" width="200" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" value="1" style="edgeStyle=entityRelationEdgeStyle;endArrow=ERzeroToMany;startArrow=ERmandOne;fontSize=12;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="categories-box" target="menus-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1-label" value="1 Kategori&#xa;memiliki banyak Menu" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="230" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" value="" style="edgeStyle=entityRelationEdgeStyle;endArrow=ERzeroToMany;startArrow=ERmandOne;fontSize=12;" edge="1" source="users-box" target="roles-box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2-label" value="User memiliki&#xa;banyak Role" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="210" width="100" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
